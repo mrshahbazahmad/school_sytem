@@ -300,6 +300,14 @@
     font-weight:900; font-size:17.5px; line-height:1.45; color:#b9f6cf; }
   .staff-att-row{ padding:12px 16px; }
   .katauti-num{ color:#ffb4ab; }
+  .maaf-num{ color:#7bf0a8; }
+  .katauti-note{ color:var(--muted); font-weight:700; font-size:15.5px; line-height:1.5; margin:2px 2px 10px; }
+  .katauti-note b{ color:#fff; }
+  .kul-din-card{ margin-bottom:16px; }
+  .kul-din-card .salary-edit{ margin-bottom:2px; }
+  .kaato-btns{ display:flex; flex-wrap:wrap; gap:9px; flex:1 1 100%; }
+  .kaato-btns .btn{ flex:1 1 200px; min-height:54px; font-size:16.5px; padding:10px 14px; }
+  .hazri-time{ color:#7bf0a8; font-weight:900; }
   @media (max-width:700px){
     .hazri-btns{ flex:1 1 100%; }
     .hz{ flex:1; }
@@ -664,6 +672,24 @@
       inset 0 2px 0 rgba(255,255,255,.14); }
   .import-line span:first-child{ flex:0 0 96px; }
   .ds-wa-card{ margin-top:18px; }
+  /* --- PDF button + PDF preview (ek page ki safed PDF) --- */
+  .btn-pdf{ background:linear-gradient(180deg,#f65b4f,#b42318); }
+  .pdf-preview{ width:100%; height:auto; display:block; border-radius:14px;
+    border:2px solid var(--line); background:#fff; margin-top:12px; }
+  .parent-num{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+    gap:8px 14px; padding:13px 15px; margin:12px 0 4px; border-radius:15px;
+    border:2px solid var(--green); background:rgba(34,197,94,.14); }
+  .parent-num span{ color:#b9f6cf; font-weight:800; font-size:15.5px; }
+  .parent-num strong{ color:#7bf0a8; font-weight:900; font-size:22px; letter-spacing:.4px; }
+  .field-note{ color:var(--muted); font-weight:700; font-size:14.5px; line-height:1.45; margin-top:6px; }
+  .field-note b{ color:#7bf0a8; }
+  /* --- Bol kar number likhna (mic) + khud save ka paighaam --- */
+  .voice-status{ color:var(--muted); font-weight:800; font-size:15.5px; line-height:1.5; margin:12px 2px 0; }
+  .voice-status.ok{ color:#7bf0a8; }
+  .voice-status.err{ color:#ffb4ab; }
+  .btn-mic.on{ background:linear-gradient(180deg,#f65b4f,var(--red2)); }
+  .marks-input.bad{ border-color:var(--red); box-shadow:0 0 0 3px rgba(240,68,56,.3); }
+  .marks-entry-row.flash{ border-color:var(--green); box-shadow:0 0 0 3px rgba(34,197,94,.45); }
   .ds-wa-card .btn{ margin-top:14px; }
   @media (max-width:560px){
     .report-table td{ padding:9px 8px; font-size:16px; }
@@ -672,7 +698,9 @@
   }
 
   /* --- Mobile: naam ek line mein, saari detail saaf --- */
-  .app-header-in>div:nth-child(2){ min-width:0; }
+  .app-header-in>div:nth-child(2){ min-width:0; flex:1 1 auto; }
+  .role-badge{ max-width:52%; }
+  .role-badge .rb{ white-space:normal; text-align:center; line-height:1.25; }
   .head-name{ overflow-wrap:break-word; }
   @media (max-width:560px){
     .avatar{ width:48px;height:48px;border-radius:15px;font-size:18px; }
@@ -796,14 +824,15 @@
             <select class="f-input" id="admClass"></select>
           </div>
           <div>
-            <label class="f-label" for="admMobile">Mobile number</label>
-            <input class="f-input" id="admMobile" inputmode="tel" placeholder="03XX XXXXXXX" autocomplete="off">
+            <label class="f-label" for="admMobile">Walid ka WhatsApp Number *</label>
+            <input class="f-input" id="admMobile" inputmode="tel" placeholder="Masalan: 0301 1234567" autocomplete="off">
+            <div class="field-note" id="admMobileNote">Report card, date sheet aur fees voucher ki <b>PDF isi number par bhejni hai</b> — PDF bhejte waqt ye number saaf dikhega aur isi number ka WhatsApp chat khol sakoge, share karte waqt WhatsApp mein <b>isi number wala chat chunna hoga</b>. Sahi number likho; baad mein bachay ki profile se badla bhi ja sakta hai.</div>
           </div>
-          <div>
+          <div id="admFeeWrap">
             <label class="f-label" for="admFee">Mahana fees (Rs) *</label>
             <input class="f-input" id="admFee" inputmode="numeric" placeholder="Masalan: 2500" autocomplete="off">
           </div>
-          <div>
+          <div id="admPaidWrap">
             <label class="f-label" for="admPaid">Pehli fees mili?</label>
             <select class="f-input" id="admPaid">
               <option value="no">Nahi — baqaya hai</option>
@@ -829,10 +858,10 @@
       <h2 class="screen-title"><span class="tile t-purple" data-icon="fees"></span>Fees</h2>
       <p class="screen-sub" id="feesSub">Is mahinay ki fees — kis ne di, kis ki baqaya hai</p>
       <div class="card how-card">
-        <div class="how-title">Voucher WhatsApp par kaise bhejein? (Muft)</div>
-        <div class="how-step"><span class="how-num">1</span><span>Bachay ke <b>Voucher</b> par dabao</span></div>
-        <div class="how-step"><span class="how-num">2</span><span>Hara <b>WhatsApp par Bhejo</b> button dabao</span></div>
-        <div class="how-step"><span class="how-num">3</span><span>WhatsApp khulega, message pehle se likha hoga — sirf <b>SEND</b> dabao</span></div>
+        <div class="how-title">Voucher ki PDF WhatsApp par kaise bhejein? (Muft)</div>
+        <div class="how-step"><span class="how-num">1</span><span>Bachay ke saamne <b>PDF Banao / PDF Bhejo</b> dabao</span></div>
+        <div class="how-step"><span class="how-num">2</span><span>Ek page ki PDF banegi — pehle dekh lo, phir <b>WhatsApp par PDF Bhejo</b> dabao</span></div>
+        <div class="how-step"><span class="how-num">3</span><span>WhatsApp mein <b>parent ka chat</b> chuno aur SEND dabao — text message nahi, <b>PDF file</b> jayegi</span></div>
       </div>
       <div class="stat-grid" id="feesStats" style="grid-template-columns:repeat(2,1fr);"></div>
       <div class="filter-row" id="feesFilter"></div>
@@ -1129,6 +1158,9 @@ var ICONS = {
   plus: svg('<path d="M12 5v14M5 12h14"/>'),
   trophy: svg('<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4a3 3 0 0 0 3.2 4.6M17 5h3a3 3 0 0 1-3.2 4.6"/><path d="M12 14v3.5M8.5 21h7M10 17.5h4l.7 3.5H9.3z"/>'),
   staff: svg('<circle cx="9" cy="8" r="3.4"/><path d="M2.8 20c.6-3.4 3-5 6.2-5 1.2 0 2.3.2 3.2.7"/><path d="m14.5 18.5 2.2 2.2 4.3-4.7"/>'),
+  pdf: svg('<path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/>'),
+  mic: svg('<rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>'),
+  share: svg('<circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.4 10.8 6.7-4M8.4 13.2l6.7 4"/>'),
   wallet: svg('<path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h12.5v3"/><path d="M3.5 7.5V17A2.5 2.5 0 0 0 6 19.5h14.5v-11H6A2.5 2.5 0 0 1 3.5 6"/><circle cx="16.8" cy="14" r="1.3" fill="#fff"/>')
 };
 
@@ -1141,7 +1173,8 @@ function seedData(){
   return {
     school: { name:"City School System", city:"Sahiwal", whatsapp:"0300 1234567" },
     nextId: 13, nextTeacherId: 7,
-    staffAttendance: {}, salaryPayments: [], nextPaymentId: 1,
+    staffAttendance: {}, staffHazriTime: {}, salaryPayments: [], nextPaymentId: 1,
+    salaryMonthDays: {}, katautiOverrides: {},
     tests: [], nextTestId: 1,
     dateSheet: [], nextDateSheetId: 1,
     students: [
@@ -1159,12 +1192,12 @@ function seedData(){
       {id:12, name:"Noor Fatima",     father:"Sajid Ali",       cls:"Class 5",  mobile:"0301 5550112", fee:2000, paid:false, present:true,  marks:[83,80,75,79,88,81]}
     ],
     teachers: [
-      {id:1, name:"Sir Naveed Akhtar", subject:"Math",     cls:"Class 10 incharge", mobile:"0321 5550201", color:"#2f7fe0", salary:45000},
-      {id:2, name:"Miss Shazia Bibi",  subject:"English",  cls:"Class 9 incharge",  mobile:"0321 5550202", color:"#db2777", salary:42000},
-      {id:3, name:"Sir Kashif Mehmood",subject:"Science",  cls:"Class 8 incharge",  mobile:"0321 5550203", color:"#059669", salary:39000},
-      {id:4, name:"Miss Rabia Aslam",  subject:"Urdu",     cls:"Class 7 incharge",  mobile:"0321 5550204", color:"#d97706", salary:36000},
-      {id:5, name:"Sir Waqas Ahmed",   subject:"Computer", cls:"Class 6 incharge",  mobile:"0321 5550205", color:"#7c3aed", salary:33000},
-      {id:6, name:"Miss Sadia Khan",   subject:"Islamiat", cls:"Class 5 incharge",  mobile:"0321 5550206", color:"#0891b2", salary:30000}
+      {id:1, name:"Sir Naveed Akhtar", subject:"Math",     cls:"Class 10 incharge", mobile:"0321 5550201", color:"#2f7fe0", salary:45000, pin:"4831"},
+      {id:2, name:"Miss Shazia Bibi",  subject:"English",  cls:"Class 9 incharge",  mobile:"0321 5550202", color:"#db2777", salary:42000, pin:"7294"},
+      {id:3, name:"Sir Kashif Mehmood",subject:"Science",  cls:"Class 8 incharge",  mobile:"0321 5550203", color:"#059669", salary:39000, pin:"1568"},
+      {id:4, name:"Miss Rabia Aslam",  subject:"Urdu",     cls:"Class 7 incharge",  mobile:"0321 5550204", color:"#d97706", salary:36000, pin:"9027"},
+      {id:5, name:"Sir Waqas Ahmed",   subject:"Computer", cls:"Class 6 incharge",  mobile:"0321 5550205", color:"#7c3aed", salary:33000, pin:"3645"},
+      {id:6, name:"Miss Sadia Khan",   subject:"Islamiat", cls:"Class 5 incharge",  mobile:"0321 5550206", color:"#0891b2", salary:30000, pin:"6182"}
     ],
     notices: [
       {title:"Mahana test — peer se shuru", body:"Class 5 se Class 10 tak mahana test peer se shuru hoga. Date sheet class mein laga di gayi hai. Bachay tayyari kar ke aayein.", when:"Aaj"},
@@ -1260,9 +1293,9 @@ var ROLES = {
   principal: { label:"Principal", desc:"Poora school — sab kuch", pin:"1111", icon:"principal", tile:"t-blue",   badge:"#1663c7",
                screens:["home","students","admission","hazri","fees","result","tests","datesheet","reportcard","timetable","notice","teachers","staff","settings","menu"] },
   office:    { label:"Office",    desc:"Admission, fees aur date sheet",       pin:"2222", icon:"office",    tile:"t-green",  badge:"#059669",
-               screens:["home","students","admission","fees","tests","datesheet","reportcard","timetable","notice","teachers","staff","menu"] },
-  teacher:   { label:"Teacher",   desc:"Hazri, test aur report card", pin:"3333", icon:"teacher",   tile:"t-amber",  badge:"#d97706",
-               screens:["home","students","admission","hazri","result","tests","datesheet","reportcard","timetable","notice","teachers","staff","menu"] },
+               screens:["home","students","admission","fees","datesheet","timetable","notice","teachers","staff","menu"] },
+  teacher:   { label:"Teacher",   desc:"Apna PIN daalo — sirf apni class", pin:null, icon:"teacher",   tile:"t-amber",  badge:"#d97706",
+               screens:["home","students","admission","hazri","result","tests","datesheet","reportcard","timetable","notice","staff","menu"] },
   parent:    { label:"Parent",    desc:"Apne bachay ki khabar",    pin:"4444", icon:"parent",    tile:"t-pink",   badge:"#db2777",
                screens:["home","result","reportcard","datesheet","tests","timetable","notice","menu"] }
 };
@@ -1270,11 +1303,11 @@ var MODULES = {
   students:  { label:"Talib Ilm",        desc:"Saare bachay dekho",        icon:"students",  tile:"t-blue" },
   admission: { label:"Naya Admission",   desc:"Naya bacha daakhil karo",   icon:"admission", tile:"t-green" },
   hazri:     { label:"Hazri",            desc:"Aaj kon aaya, kon nahi",    icon:"hazri",     tile:"t-amber" },
-  fees:      { label:"Fees",             desc:"Voucher WhatsApp par bhejo",icon:"fees",      tile:"t-purple" },
+  fees:      { label:"Fees",             desc:"Voucher ki PDF WhatsApp par bhejo",icon:"fees",      tile:"t-purple" },
   result:    { label:"Natija (Result)",  desc:"Number aur grade dekho",    icon:"result",    tile:"t-pink" },
   tests:     { label:"Test Schedule",    desc:"Test ki tareekh aur record",icon:"test",      tile:"t-indigo" },
   datesheet: { label:"Date Sheet",       desc:"Imtihan ki tareekh aur time",icon:"calendar", tile:"t-cyan" },
-  reportcard:{ label:"Report Card",      desc:"Number, grade aur position", icon:"trophy",   tile:"t-amber" },
+  reportcard:{ label:"Report Card",      desc:"Number, grade, position aur PDF", icon:"trophy",   tile:"t-amber" },
   timetable: { label:"Time Table",       desc:"Kon kis time kahan parha raha hai", icon:"clock", tile:"t-orange" },
   notice:    { label:"Notice",           desc:"School ki khabrein",        icon:"notice",    tile:"t-cyan" },
   teachers:  { label:"Ustad",            desc:"Teachers ki list",          icon:"teacher",   tile:"t-teal" },
@@ -1296,7 +1329,7 @@ function assignSeedRolls(){
   });
 }
 var state = {
-  role:null, screen:"home",
+  role:null, teacherId:null, screen:"home",
   studentClass:"Sab", studentSearch:"",
   hazriClass:"Sab", feesFilter:"Sab",
   resultStudentId:null, parentChildId:1,
@@ -1332,6 +1365,57 @@ function toast(msg, isErr){
   toastTimer=setTimeout(function(){ t.className="toast"; }, 3200);
 }
 function can(screen){ return state.role && ROLES[state.role].screens.indexOf(screen)>=0; }
+/* Har teacher ka apna portal: login PIN se pehchan hoti hai ke ye
+   konsa teacher hai, phir sirf usi ki class ke bachay dikhte hain.
+   Teacher ki class us ke "Class X incharge" se milti hai. */
+function currentTeacher(){
+  if(state.role!=="teacher" || !state.teacherId) return null;
+  for(var i=0;i<DB.teachers.length;i++) if(DB.teachers[i].id===state.teacherId) return DB.teachers[i];
+  return null;
+}
+function teacherClassOf(t){
+  if(!t) return null;
+  var m=String(t.cls||"").match(/Class\s+\d+/);
+  return m ? m[0] : null;
+}
+function myClass(){
+  var me=currentTeacher();
+  return me ? teacherClassOf(me) : null;
+}
+function visibleStudents(){
+  if(state.role!=="teacher") return DB.students;
+  var cls=myClass();
+  if(!cls) return [];
+  return DB.students.filter(function(s){ return s.cls===cls; });
+}
+function canSeeStudent(s){
+  if(!s) return false;
+  if(state.role!=="teacher") return true;
+  return s.cls===myClass();
+}
+/* Kaam ki taqseem: Teacher ko fees/voucher nahi dikhta, Office ko
+   test, number aur report card nahi dikhta. Notice mein bhi jis
+   role ka jo kaam nahi, us ki khabar usay nazar nahi aati.
+   Principal aur Parent ko sab waisa hi dikhta hai. */
+function visibleNotices(){
+  if(state.role==="teacher"){
+    return DB.notices.filter(function(n){
+      return !/(^|[^a-z])fees?([^a-z]|$)|voucher/i.test(n.title+" "+n.body);
+    });
+  }
+  if(state.role==="office"){
+    return DB.notices.filter(function(n){
+      return !/(^|[^a-z])tests?([^a-z]|$)|report card/i.test(n.title+" "+n.body);
+    });
+  }
+  return DB.notices;
+}
+/* Parent number wali note — har role ko sirf apne kaam ki PDF ka naam */
+function pdfNoteItems(){
+  if(state.role==="teacher") return "Report card aur date sheet";
+  if(state.role==="office") return "Date sheet aur fees voucher";
+  return "Report card, date sheet aur fees voucher";
+}
 
 /* ================= Login & PIN ================= */
 var pinRole=null, pinEntered="";
@@ -1347,7 +1431,7 @@ function renderLogin(){
       + '<span class="tile '+r.tile+'">'+ICONS[r.icon]+'</span>'
       + '<div class="role-name">'+r.label+'</div>'
       + '<div class="role-desc">'+r.desc+'</div>'
-      + '<span class="role-pin">PIN: '+r.pin+'</span>'
+      + '<span class="role-pin">'+(key==="teacher" ? "Har teacher ka apna PIN" : "PIN: "+r.pin)+'</span>'
       + '</button>';
   });
   $("roleGrid").innerHTML=html;
@@ -1362,7 +1446,9 @@ function openPin(role){
   $("pinTile").className="tile "+r.tile;
   $("pinTile").innerHTML=ICONS[r.icon];
   $("pinRoleName").textContent=r.label+" ki Chaabi";
-  $("pinHint").textContent="Apna 4 number wala PIN dabao (demo PIN: "+r.pin+")";
+  $("pinHint").textContent = role==="teacher"
+    ? "Apna apna 4 number wala PIN dabao — jo PIN Principal ne aap ko diya hai, wahi. Sirf aap ki class khulegi."
+    : "Apna 4 number wala PIN dabao (demo PIN: "+r.pin+")";
   $("pinError").textContent="";
   drawPinDots();
   $("loginScreen").classList.add("hidden");
@@ -1390,12 +1476,21 @@ function pressKey(k){
   $("pinError").textContent="";
   drawPinDots();
   if(pinEntered.length===4){
-    if(pinEntered===ROLES[pinRole].pin){
-      setTimeout(function(){ enterApp(pinRole); },180);
+    var matchedTeacher=null;
+    if(pinRole==="teacher"){
+      for(var i=0;i<DB.teachers.length;i++){
+        if(teacherPin(DB.teachers[i])===pinEntered){ matchedTeacher=DB.teachers[i]; break; }
+      }
+    }
+    if(pinRole==="teacher" ? !!matchedTeacher : pinEntered===ROLES[pinRole].pin){
+      var roleToEnter=pinRole, teacherToEnter=matchedTeacher?matchedTeacher.id:null;
+      setTimeout(function(){ enterApp(roleToEnter, teacherToEnter); },180);
     }else{
       var box=document.querySelector(".pin-box");
       box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake");
-      $("pinError").textContent="PIN ghalat hai — dobara dabao";
+      $("pinError").textContent = pinRole==="teacher"
+        ? "PIN ghalat hai — apna PIN dabao, jo Principal ne diya hai"
+        : "PIN ghalat hai — dobara dabao";
       setTimeout(function(){ pinEntered=""; drawPinDots(); },450);
     }
   }
@@ -1406,27 +1501,52 @@ $("pinBack").addEventListener("click",function(){
   renderLogin();
 });
 $("logoutBtn").addEventListener("click",function(){
-  state.role=null;
+  state.role=null; state.teacherId=null;
   $("appScreen").classList.add("hidden");
   $("loginScreen").classList.remove("hidden");
   renderLogin();
   window.scrollTo(0,0);
 });
 
-function enterApp(role){
+function enterApp(role, teacherId){
   state.role=role; state.screen="home";
+  state.teacherId = role==="teacher" ? teacherId : null;
+  if(role==="teacher"){
+    var me=currentTeacher(), cls=myClass();
+    var mine=visibleStudents();
+    state.staffTeacherId = me ? me.id : null;
+    state.studentClass = cls || "Sab";
+    state.hazriClass = cls || "Sab";
+    state.testsClass = cls || "Class 10";
+    state.dsClass = cls || "Class 10";
+    state.ttClass = cls || "Class 10";
+    state.ttTeacher = me ? DB.teachers.indexOf(me) : 0;
+    state.resultStudentId = mine.length ? mine[0].id : null;
+    state.reportStudentId = mine.length ? mine[0].id : null;
+    state.testRecordStudentId = mine.length ? mine[0].id : null;
+    state.dsStudentId = mine.length ? mine[0].id : null;
+  }
   $("pinScreen").classList.add("hidden");
   $("loginScreen").classList.add("hidden");
   $("appScreen").classList.remove("hidden");
   renderHeader(); renderBottomNav(); showScreen("home");
-  toast("Khush Aamdeed, "+ROLES[role].label+"!");
+  var meNow=currentTeacher();
+  toast(meNow ? "Khush Aamdeed, "+meNow.name+"!" : "Khush Aamdeed, "+ROLES[role].label+"!");
 }
 function renderHeader(){
   $("headLogo").innerHTML=ICONS.school;
   $("headSchoolName").textContent=DB.school.name;
   $("headSchoolSub").textContent=DB.school.city+" • "+todayText();
   var badge=$("headRoleBadge");
-  badge.textContent=ROLES[state.role].label;
+  var meHead=currentTeacher();
+  if(meHead){
+    var parts=meHead.name.trim().split(/\s+/);
+    var shortName=(parts[0]==="Sir"||parts[0]==="Miss") && parts[1]
+      ? parts[0]+" "+parts[1] : parts[0];
+    badge.textContent = shortName+(myClass() ? " • "+myClass() : "");
+  }else{
+    badge.textContent = ROLES[state.role].label;
+  }
   badge.style.background=ROLES[state.role].badge;
 }
 
@@ -1465,6 +1585,7 @@ function showScreen(screen){
   renderBottomNav();
   if(screen==="home") renderHome();
   if(screen==="students") renderStudents();
+  if(screen==="admission") renderAdmission();
   if(screen==="hazri") renderHazri();
   if(screen==="fees") renderFees();
   if(screen==="result") renderResult();
@@ -1489,9 +1610,18 @@ function menuCardHTML(key){
   var m=MODULES[key];
   var label=m.label, desc=m.desc;
   if(key==="staff"){
-    if(state.role==="principal"){ label="Teacher Hazri + Tankhwah"; desc="Hazri lagao, tankhwah ka hisaab dekho"; }
+    if(state.role==="principal"){ label="Teacher Hazri + Tankhwah"; desc="Sab teacheron ki hazri ki list, tankhwah ka hisaab"; }
     else if(state.role==="office"){ desc="Teacheron ki roz hazri lagao"; }
-    else if(state.role==="teacher"){ desc="Apni hazri dekho"; }
+    else if(state.role==="teacher"){ desc="Apni hazri khud lagao"; }
+  }
+  if(state.role==="teacher" && myClass()){
+    if(key==="students") desc="Sirf "+myClass()+" ke bachay";
+    if(key==="hazri") desc=myClass()+" ki hazri";
+    if(key==="tests") desc=myClass()+" ke test aur record";
+    if(key==="reportcard") desc=myClass()+" ke report card";
+    if(key==="datesheet") desc=myClass()+" ki date sheet";
+    if(key==="timetable") desc="Mera schedule — "+myClass();
+    if(key==="admission") desc="Naya bacha "+myClass()+" mein daakhil karo";
   }
   return '<button class="menu-card" data-go="'+key+'">'
     + '<span class="tile '+m.tile+'">'+ICONS[m.icon]+'</span>'
@@ -1505,32 +1635,44 @@ function bindGoButtons(root){
 }
 
 /* ================= Home ================= */
-function feeTotals(){
+function feeTotals(list){
   var jama=0, baqaya=0, paidCount=0;
-  DB.students.forEach(function(s){
+  (list||DB.students).forEach(function(s){
     if(s.paid){ jama+=s.fee; paidCount++; } else { baqaya+=s.fee; }
   });
-  return {jama:jama, baqaya:baqaya, paidCount:paidCount, unpaidCount:DB.students.length-paidCount};
+  return {jama:jama, baqaya:baqaya, paidCount:paidCount, unpaidCount:(list||DB.students).length-paidCount};
 }
-function presentCount(){ return DB.students.filter(function(s){return s.present;}).length; }
+function presentCount(list){ return (list||DB.students).filter(function(s){return s.present;}).length; }
 
 function renderHome(){
   var box=$("homeContent");
   if(state.role==="parent"){ renderParentHome(box); return; }
-  var ft=feeTotals();
+  var meHome=currentTeacher();
+  var homeStudents=visibleStudents();
+  var ft=feeTotals(homeStudents);
   var stats=[
-    {icon:"students",tile:"t-blue",  num:DB.students.length, label:"Kul Talib Ilm"},
-    {icon:"hazri",   tile:"t-amber", num:presentCount()+" / "+DB.students.length, label:"Aaj Hazir"},
-    {icon:"fees",    tile:"t-purple",num:rs(ft.jama), label:"Is Mahinay Fees Jama"},
-    {icon:"calendar",tile:"t-red",   num:rs(ft.baqaya), label:"Fees Baqaya ("+ft.unpaidCount+" bachay)"}
+    {icon:"students",tile:"t-blue",  num:homeStudents.length, label:meHome?("Meri Class ("+(myClass()||"koi class nahi")+") Ke Bachay"):"Kul Talib Ilm"},
+    {icon:"hazri",   tile:"t-amber", num:presentCount(homeStudents)+" / "+homeStudents.length, label:meHome?"Aaj Hazir — Meri Class":"Aaj Hazir"}
   ];
+  /* Fees ke dabbe sirf Principal aur Office ko — Teacher ko nahi */
+  if(can("fees")){
+    stats.push(
+      {icon:"fees",    tile:"t-purple",num:rs(ft.jama), label:"Is Mahinay Fees Jama"},
+      {icon:"calendar",tile:"t-red",   num:rs(ft.baqaya), label:"Fees Baqaya ("+ft.unpaidCount+" bachay)"}
+    );
+  }
   var quick=ROLES[state.role].screens.filter(function(s){ return MODULES[s] && s!=="settings"; });
-  var upcoming=upcomingTests(null,3);
-  var upcomingExams=upcomingDateSheet(null,3);
+  /* Aanay walay test sirf un ko jin ke paas Test wala kaam hai — Office ko nahi */
+  var upcoming=can("tests") ? upcomingTests(meHome?myClass():null,3) : [];
+  var upcomingExams=upcomingDateSheet(meHome?myClass():null,3);
   box.innerHTML =
-    '<h2 class="screen-title"><span class="tile t-blue">'+ICONS.home+'</span>Assalam-o-Alaikum, '+ROLES[state.role].label+'!</h2>'
-    + '<p class="screen-sub">'+todayText()+' — aaj ka haal neechay hai</p>'
-    + '<div class="stat-grid">'
+    '<h2 class="screen-title"><span class="tile t-blue">'+ICONS.home+'</span>Assalam-o-Alaikum, '+(meHome?esc(meHome.name):ROLES[state.role].label)+'!</h2>'
+    + '<p class="screen-sub">'+todayText()
+    + (meHome ? ' — '+(myClass()?myClass()+' incharge':'koi class nahi mili')+' • '+esc(meHome.subject)+' • sirf aap ki class ka haal neechay hai'
+              : ' — aaj ka haal neechay hai')
+    + '</p>'
+    + (meHome && !myClass() ? '<div class="card empty" style="margin-bottom:16px;">Aap ko abhi koi class incharge nahi mili. Principal se kahen ke Ustad wale hisay se aap ko class dein, phir aap ki class ke bachay yahan nazar aayenge.</div>' : '')
+    + '<div class="stat-grid"'+(stats.length===2?' style="grid-template-columns:repeat(2,1fr);"':"")+'>'
     + stats.map(function(s){
         return '<div class="card stat-card"><span class="tile '+s.tile+'">'+ICONS[s.icon]+'</span>'
           + '<div class="stat-num">'+s.num+'</div><div class="stat-label">'+s.label+'</div></div>';
@@ -1549,7 +1691,9 @@ function renderHome(){
     + '<h3 class="section-head">Jaldi Kaam</h3>'
     + '<div class="menu-grid">'+quick.map(menuCardHTML).join("")+'</div>'
     + '<h3 class="section-head">Taza Notice</h3>'
-    + '<div class="list">'+DB.notices.slice(0,2).map(noticeHTML).join("")+'</div>';
+    + '<div class="list">'+(visibleNotices().length
+        ? visibleNotices().slice(0,2).map(noticeHTML).join("")
+        : '<div class="card empty">Abhi koi notice nahi hai.</div>')+'</div>';
   bindGoButtons(box);
   bindTestButtons(box);
   bindDsButtons(box);
@@ -1578,9 +1722,12 @@ function renderParentHome(box){
       + '<div class="rs-box"><div class="rs-num" style="color:'+(child.present?"#7bf0a8":"#ffb4ab")+'">'+(child.present?"Hazir":"Ghair Hazir")+'</div><div class="rs-label">Aaj ki hazri</div></div>'
       + '<div class="rs-box"><div class="rs-num" style="color:'+(child.paid?"#7bf0a8":"#ffd88a")+'">'+(child.paid?"Jama":"Baqaya")+'</div><div class="rs-label">Fees '+rs(child.fee)+'</div></div>'
       + '<div class="rs-box"><div class="rs-num">'+pct+'%</div><div class="rs-label">Report Card — Grade '+gradeOf(pct)+' • Position '+reportOf(child).position+'</div></div>'
-      + '</div></div>';
+      + '</div>'
+      + '<button class="btn btn-pdf btn-block" id="parentReportPdf" style="margin-top:14px;">'+ICONS.pdf+'Report Card PDF Banao / PDF Bhejo</button>'
+      + '</div>';
     html+='<h3 class="section-head">Fees Voucher — '+voucherMonth()+'</h3>'
       + voucherHTML(child)
+      + '<button class="btn btn-pdf btn-block" id="parentVoucherPdf" style="margin-top:14px;">'+ICONS.pdf+'Voucher PDF Banao / PDF Bhejo</button>'
       + '<p class="wa-note" style="margin-bottom:18px;">'+(child.paid
           ? "Is mahinay ki fees <b>jama ho chuki hai</b>. Shukriya!"
           : "Fees <b>baqaya</b> hai — aakhri tareekh <b>"+voucherDueText()+"</b> se pehle office mein jama karwa dein.")
@@ -1594,7 +1741,8 @@ function renderParentHome(box){
     html+='<h3 class="section-head">Imtihan Ki Date Sheet — '+esc(child.cls)+'</h3>';
     if(childExams.length){
       html+='<div class="list">'+childExams.map(dsRowHTML).join("")+'</div>'
-        + '<button class="btn btn-blue btn-block" data-go="datesheet" style="margin:14px 0 18px;">'
+        + '<button class="btn btn-pdf btn-block" id="parentDsPdf" style="margin-top:14px;">'+ICONS.pdf+'Date Sheet PDF Banao / PDF Bhejo</button>'
+        + '<button class="btn btn-blue btn-block" data-go="datesheet" style="margin:12px 0 18px;">'
         + ICONS.calendar+'Poori Date Sheet Dekho</button>';
     }else{
       html+='<div class="card empty" style="margin-bottom:18px;">'+esc(child.cls)
@@ -1612,12 +1760,24 @@ function renderParentHome(box){
   bindGoButtons(box);
   bindTestButtons(box);
   bindDsButtons(box);
+  if(child){
+    var prp=$("parentReportPdf");
+    if(prp) prp.addEventListener("click",function(){ openReportPdf(child); });
+    var pvp=$("parentVoucherPdf");
+    if(pvp) pvp.addEventListener("click",function(){ openVoucherPdf(child); });
+    var pdp=$("parentDsPdf");
+    if(pdp) pdp.addEventListener("click",function(){ openDateSheetPdf(child.cls,child); });
+  }
   var sel=$("parentChild");
   if(sel) sel.addEventListener("change",function(){ state.parentChildId=Number(sel.value); renderHome(); });
 }
 
 /* ================= Students ================= */
 function classFilterHTML(current, attr){
+  if(state.role==="teacher"){
+    var cls=myClass();
+    return cls ? '<button class="filter-chip on" '+attr+'="'+cls+'">'+cls+' — Meri Class</button>' : "";
+  }
   var all=["Sab"].concat(CLASSES.filter(function(c){
     return DB.students.some(function(s){ return s.cls===c; });
   }));
@@ -1629,19 +1789,28 @@ function studentRowHTML(s){
   return '<button class="card row-card" data-student="'+s.id+'">'
     + '<span class="avatar" style="background:'+avatarColor(s.id)+'">'+esc(initials(s.name))+'</span>'
     + '<span class="row-main"><span class="row-name">'+esc(s.name)+'</span>'
-    + '<span class="row-sub" style="display:block;">'+esc(s.cls)+' • Walid: '+esc(s.father)+'</span></span>'
-    + '<span class="chip '+(s.paid?"chip-green":"chip-red")+'">'+(s.paid?"Fees Jama":"Fees Baqaya")+'</span>'
+    + '<span class="row-sub" style="display:block;">'+esc(s.cls)+' • Walid: '+esc(s.father)
+    + '<br>Parent WhatsApp: <b style="color:#7bf0a8;">'+esc(s.mobile||"—")+'</b></span></span>'
+    + (can("fees")
+        ? '<span class="chip '+(s.paid?"chip-green":"chip-red")+'">'+(s.paid?"Fees Jama":"Fees Baqaya")+'</span>'
+        : '<span class="chip '+(s.present?"chip-green":"chip-red")+'">'+(s.present?"Hazir ✓":"Ghair Hazir")+'</span>')
     + '</button>';
 }
 function renderStudents(){
-  $("studentsSub").textContent="Kul "+DB.students.length+" bachay — naam likh kar dhundo, ya class chuno. Kisi bachay par dabao to poori maloomat khulegi.";
+  var meSt=currentTeacher();
+  if(meSt) state.studentClass=myClass()||"Sab";
+  $("studentsSub").textContent = meSt
+    ? (myClass()
+        ? "Sirf aap ki class ("+myClass()+") ke "+visibleStudents().length+" bachay — doosri class ke bachay aap ko nazar nahi aate. Naam likh kar dhundo, bachay par dabao to poori maloomat khulegi."
+        : "Aap ko abhi koi class incharge nahi mili, is liye koi bacha nazar nahi aa raha. Principal se class lein.")
+    : "Kul "+DB.students.length+" bachay — naam likh kar dhundo, ya class chuno. Kisi bachay par dabao to poori maloomat khulegi.";
   $("studentClassFilter").innerHTML=classFilterHTML(state.studentClass,"data-scls");
   Array.prototype.forEach.call($("studentClassFilter").querySelectorAll("[data-scls]"),function(btn){
     btn.addEventListener("click",function(){ state.studentClass=btn.getAttribute("data-scls"); renderStudents(); });
   });
   var q=state.studentSearch.trim().toLowerCase();
-  var list=DB.students.filter(function(s){
-    return (state.studentClass==="Sab"||s.cls===state.studentClass)
+  var list=visibleStudents().filter(function(s){
+    return (state.role==="teacher" || state.studentClass==="Sab"||s.cls===state.studentClass)
       && (!q || s.name.toLowerCase().indexOf(q)>=0 || s.father.toLowerCase().indexOf(q)>=0);
   });
   $("studentList").innerHTML=list.length?list.map(studentRowHTML).join("")
@@ -1653,25 +1822,28 @@ function renderStudents(){
 $("studentSearch").addEventListener("input",function(){ state.studentSearch=this.value; renderStudents(); });
 
 function openStudentModal(id){
-  var s=studentById(id); if(!s) return;
+  var s=studentById(id); if(!s || !canSeeStudent(s)) return;
   var total=s.marks.reduce(function(a,b){return a+b;},0);
   var pct=Math.round(total/(SUBJECTS.length*100)*100);
   var canDelete=(state.role==="principal"||state.role==="office");
+  var canEditStudent=canDelete||state.role==="teacher";
   $("modalBox").innerHTML=
     '<div style="display:flex;align-items:center;gap:14px;margin-bottom:8px;">'
     + '<span class="avatar" style="background:'+avatarColor(s.id)+'">'+esc(initials(s.name))+'</span>'
     + '<div class="row-main"><h3>'+esc(s.name)+'</h3><div class="row-sub">'+esc(s.cls)+'</div></div></div>'
     + '<div class="detail-line"><span>Walid ka naam</span><span>'+esc(s.father||"—")+'</span></div>'
     + '<div class="detail-line"><span>Roll Number</span><span>'+rollOf(s)+'</span></div>'
-    + '<div class="detail-line"><span>Mobile</span><span>'+esc(s.mobile||"—")+'</span></div>'
+    + '<div class="parent-num"><span>Parent ka WhatsApp Number</span><strong>'+esc(s.mobile||"—")+'</strong></div>'
+    + '<p class="notice-body" style="margin:6px 2px 4px;">'+pdfNoteItems()+' ki PDF isi number par bhejni hai — PDF wali khirki mein ye number saaf dikhta hai, share karte waqt WhatsApp mein isi number wala chat chunna hota hai, ya wahan se isi number ka chat khol kar PDF attach kar sakte ho.</p>'
     + '<div class="detail-line"><span>Aaj ki hazri</span><span>'+(s.present?"Hazir ✓":"Ghair Hazir ✕")+'</span></div>'
-    + '<div class="detail-line"><span>Mahana fees</span><span>'+rs(s.fee)+' — '+(s.paid?"Jama ✓":"Baqaya")+'</span></div>'
-    + '<div class="detail-line"><span>Natija</span><span>'+pct+'% — Grade '+gradeOf(pct)+'</span></div>'
+    + (can("fees")?'<div class="detail-line"><span>Mahana fees</span><span>'+rs(s.fee)+' — '+(s.paid?"Jama ✓":"Baqaya")+'</span></div>':"")
+    + (can("result")?'<div class="detail-line"><span>Natija</span><span>'+pct+'% — Grade '+gradeOf(pct)+'</span></div>':"")
     + '<div class="modal-btns">'
     + (can("result")?'<button class="btn btn-blue" id="modalResult">Natija Dekho</button>':"")
     + (can("tests")?'<button class="btn btn-blue" id="modalTests" style="background:linear-gradient(180deg,#818cf8,#4f46e5);">Test Record</button>':"")
     + (can("reportcard")?'<button class="btn btn-blue" id="modalReport" style="background:linear-gradient(180deg,#fbbf24,#b45309);">Report Card</button>':"")
     + (can("fees")?'<button class="btn btn-whatsapp" id="modalVoucher">'+ICONS.result+'Fees Voucher</button>':"")
+    + (canEditStudent?'<button class="btn btn-blue only" id="modalEditStudent" style="background:linear-gradient(180deg,#22d3ee,#0891b2);">'+ICONS.edit+'Maloomat Badlo — Parent Number Bhi</button>':"")
     + '<button class="btn btn-ghost'+(can("result")||can("tests")||can("reportcard")||can("fees")?"":" only")+'" id="modalClose">Band Karo</button>'
     + (canDelete?'<button class="btn btn-red only" id="modalDelete">'+ICONS.trash+'Bacha Hatao</button>':"")
     + '</div>';
@@ -1695,6 +1867,8 @@ function openStudentModal(id){
   });
   var vb=$("modalVoucher");
   if(vb) vb.addEventListener("click",function(){ openVoucherModal(id); });
+  var eb=$("modalEditStudent");
+  if(eb) eb.addEventListener("click",function(){ openStudentEdit(s); });
   var db=$("modalDelete");
   if(db) db.addEventListener("click",function(){
     $("modalBox").innerHTML='<h3>'+esc(s.name)+' ko hata dein?</h3>'
@@ -1708,43 +1882,126 @@ function openStudentModal(id){
     });
   });
 }
-function closeModal(){ $("modalBack").classList.add("hidden"); }
+/* Bachay ki maloomat badlo — walid ka WhatsApp number bhi yahin se
+   badalta hai, phir PDF naye number par jati hai */
+function openStudentEdit(s){
+  if(!s || !canSeeStudent(s)) return;
+  if(!(state.role==="principal"||state.role==="office"||state.role==="teacher")) return;
+  $("modalBox").innerHTML='<h3>Maloomat Badlo</h3>'
+    + '<p class="notice-body">'+esc(s.name)+' ('+esc(s.cls)+') ki maloomat badal kar save kar do. Parent ka WhatsApp number badlo ge to PDF bhejte waqt naya number dikhega aur naye number ka chat khulega.</p>'
+    + '<label class="f-label" for="editStuName">Bachay ka naam *</label>'
+    + '<input class="f-input" id="editStuName" value="'+esc(s.name)+'" autocomplete="off">'
+    + '<label class="f-label" for="editStuFather">Walid ka naam</label>'
+    + '<input class="f-input" id="editStuFather" value="'+esc(s.father||"")+'" autocomplete="off">'
+    + '<label class="f-label" for="editStuMobile">Walid ka WhatsApp Number *</label>'
+    + '<input class="f-input" id="editStuMobile" inputmode="tel" value="'+esc(s.mobile||"")+'" placeholder="Masalan: 0301 1234567" autocomplete="off">'
+    + '<div class="field-note">'+pdfNoteItems()+' ki <b>PDF isi number par bhejni hai</b> — share karte waqt WhatsApp mein isi number wala chat chunna hoga.</div>'
+    + (can("fees")
+        ? '<label class="f-label" for="editStuFee">Mahana fees (Rs) *</label>'
+          + '<input class="f-input" id="editStuFee" inputmode="numeric" value="'+s.fee+'" autocomplete="off">'
+        : "")
+    + '<div class="modal-btns">'
+    + '<button class="btn btn-green" id="editStuSave">'+ICONS.check+'Save Karo</button>'
+    + '<button class="btn btn-ghost" id="editStuCancel">Wapis</button>'
+    + '</div>';
+  $("modalBack").classList.remove("hidden");
+  $("editStuCancel").addEventListener("click",function(){ openStudentModal(s.id); });
+  $("editStuSave").addEventListener("click",function(){
+    var name=$("editStuName").value.trim();
+    var mobile=$("editStuMobile").value.trim();
+    /* Teacher ko fees wala khana dikhta hi nahi — purani fees waisi ki waisi rehti hai */
+    var fee=can("fees") ? parseInt($("editStuFee").value.replace(/[^0-9]/g,""),10) : s.fee;
+    if(!name){ toast("Bachay ka naam likho",true); $("editStuName").focus(); return; }
+    if(!whatsappNumber(mobile)){
+      toast("Walid ka sahi WhatsApp number likho — masalan 0301 1234567",true);
+      $("editStuMobile").focus(); return;
+    }
+    if(can("fees") && (!fee||fee<=0)){ toast("Mahana fees likho — masalan 2500",true); $("editStuFee").focus(); return; }
+    s.name=name;
+    s.father=$("editStuFather").value.trim()||"—";
+    s.mobile=mobile;
+    s.fee=fee;
+    renderStudents();
+    openStudentModal(s.id);
+    toast(s.name+" ki maloomat save ho gayi ✓ — Parent WhatsApp: "+s.mobile);
+  });
+}
+function closeModal(){ stopMarksVoice(); $("modalBack").classList.add("hidden"); }
 $("modalBack").addEventListener("click",function(e){ if(e.target===this) closeModal(); });
 
 /* ================= Admission ================= */
-function fillClassSelect(sel, selected){
-  sel.innerHTML=CLASSES.map(function(c){
+function fillClassSelect(sel, selected, classes){
+  sel.innerHTML=(classes||CLASSES).map(function(c){
     return '<option value="'+c+'"'+(c===selected?" selected":"")+'>'+c+'</option>';
   }).join("");
+}
+function renderAdmission(){
+  var meAdm=currentTeacher();
+  var sel=$("admClass");
+  if(meAdm){
+    fillClassSelect(sel, myClass(), myClass()?[myClass()]:[]);
+    sel.disabled=true;
+  }else{
+    sel.disabled=false;
+    if(!sel.options.length || sel.options.length===1) fillClassSelect(sel, sel.value||"Class 5");
+  }
+  /* Teacher ko fees walay khanay bilkul nahi dikhte — fees Office/Principal ka kaam hai */
+  $("admFeeWrap").classList.toggle("hidden",!can("fees"));
+  $("admPaidWrap").classList.toggle("hidden",!can("fees"));
+  $("admMobileNote").innerHTML=pdfNoteItems()
+    +' ki <b>PDF isi number par bhejni hai</b> — PDF bhejte waqt ye number saaf dikhega aur isi number ka WhatsApp chat khol sakoge, share karte waqt WhatsApp mein <b>isi number wala chat chunna hoga</b>. Sahi number likho; baad mein bachay ki profile se badla bhi ja sakta hai.';
 }
 $("admissionForm").addEventListener("submit",function(e){
   e.preventDefault();
   var name=$("admName").value.trim();
   var fee=parseInt($("admFee").value.replace(/[^0-9]/g,""),10);
   if(!name){ toast("Pehle bachay ka naam likho",true); $("admName").focus(); return; }
-  if(!fee||fee<=0){ toast("Mahana fees likho — masalan 2500",true); $("admFee").focus(); return; }
+  var parentMobile=$("admMobile").value.trim();
+  if(!whatsappNumber(parentMobile)){
+    toast("Walid ka sahi WhatsApp number likho — masalan 0301 1234567. "+pdfNoteItems()+" ki PDF isi number par bhejni hai",true);
+    $("admMobile").focus(); return;
+  }
+  if(can("fees") && (!fee||fee<=0)){ toast("Mahana fees likho — masalan 2500",true); $("admFee").focus(); return; }
+  var admCls = state.role==="teacher" ? myClass() : $("admClass").value;
+  if(!admCls){ toast("Aap ko abhi koi class nahi mili — pehle Principal se class lein",true); return; }
+  if(!can("fees")){
+    /* Teacher admission kare to fees usi class ke bachon jitni khud lag jati
+       hai aur baqaya rehti hai — Office/Principal baad mein fees dekh lega */
+    var classmate=null;
+    for(var ci=0;ci<DB.students.length;ci++){
+      if(DB.students[ci].cls===admCls){ classmate=DB.students[ci]; break; }
+    }
+    fee=classmate ? classmate.fee : 0;
+  }
   var s={
     id:DB.nextId++, name:name, father:$("admFather").value.trim()||"—",
-    cls:$("admClass").value, roll:nextRollNumber($("admClass").value),
-    mobile:$("admMobile").value.trim()||"—",
-    fee:fee, paid:$("admPaid").value==="yes", present:true,
+    cls:admCls, roll:nextRollNumber(admCls),
+    mobile:parentMobile,
+    fee:fee, paid:can("fees") ? $("admPaid").value==="yes" : false, present:true,
     marks:[0,0,0,0,0,0]
   };
   DB.students.push(s);
-  this.reset(); fillClassSelect($("admClass"),s.cls);
-  toast(name+" ka admission ho gaya — "+s.cls+", Roll No "+s.roll);
-  state.studentClass="Sab"; state.studentSearch=""; $("studentSearch").value="";
+  this.reset(); renderAdmission();
+  toast(name+" ka admission ho gaya — "+s.cls+", Roll No "+s.roll+". Parent WhatsApp: "+s.mobile);
+  state.studentClass = state.role==="teacher" ? s.cls : "Sab";
+  state.studentSearch=""; $("studentSearch").value="";
   showScreen("students");
 });
 
 /* ================= Hazri ================= */
 function renderHazri(){
-  $("hazriSub").textContent=todayText()+" — har bachay ke saamne Hazir ya Ghair Hazir dabao. Abhi "+presentCount()+" / "+DB.students.length+" hazir hain.";
+  var meHz=currentTeacher();
+  if(meHz) state.hazriClass=myClass()||"Sab";
+  var hzStudents=visibleStudents();
+  $("hazriSub").textContent=todayText()
+    + (meHz ? " — sirf aap ki class ("+(myClass()||"koi class nahi")+") ki hazri. Har bachay ke saamne Hazir ya Ghair Hazir dabao. Abhi "
+             : " — har bachay ke saamne Hazir ya Ghair Hazir dabao. Abhi ")
+    + presentCount(hzStudents)+" / "+hzStudents.length+" hazir hain.";
   $("hazriClassFilter").innerHTML=classFilterHTML(state.hazriClass,"data-hcls");
   Array.prototype.forEach.call($("hazriClassFilter").querySelectorAll("[data-hcls]"),function(btn){
     btn.addEventListener("click",function(){ state.hazriClass=btn.getAttribute("data-hcls"); renderHazri(); });
   });
-  var list=DB.students.filter(function(s){ return state.hazriClass==="Sab"||s.cls===state.hazriClass; });
+  var list=hzStudents.filter(function(s){ return state.role==="teacher" || state.hazriClass==="Sab"||s.cls===state.hazriClass; });
   $("hazriList").innerHTML=list.length?list.map(function(s){
     return '<div class="card row-card hazri-row">'
       + '<span class="avatar" style="background:'+avatarColor(s.id)+'">'+esc(initials(s.name))+'</span>'
@@ -1759,20 +2016,21 @@ function renderHazri(){
     btn.addEventListener("click",function(){
       var parts=btn.getAttribute("data-hz").split(":");
       var s=studentById(Number(parts[0]));
-      if(s){ s.present=parts[1]==="1"; renderHazri(); }
+      if(s && canSeeStudent(s)){ s.present=parts[1]==="1"; renderHazri(); }
     });
   });
 }
 $("hazriSave").addEventListener("click",function(){
-  toast("Hazri save ho gayi — aaj "+presentCount()+" / "+DB.students.length+" hazir");
+  var list=visibleStudents();
+  toast("Hazri save ho gayi — aaj "+presentCount(list)+" / "+list.length+" hazir"
+    + (state.role==="teacher"&&myClass() ? " ("+myClass()+")" : ""));
 });
 
-/* ================= Fees Voucher + WhatsApp =================
+/* ================= Fees Voucher + PDF =================
    Har bachay ka voucher banta hai — naam, class, roll number,
-   fees, mahina aur aakhri tareekh. Neeche hara button hai:
-   dabao to parent ke number par WhatsApp khulta hai, message
-   pehle se likha hota hai, office sirf SEND dabata hai.
-   Ye muft tareeqa hai — auto-send abhi nahi hai. */
+   fees, mahina aur aakhri tareekh. "PDF Banao / PDF Bhejo" dabao
+   to ek page ki PDF banti hai aur WhatsApp par PDF file parent
+   ko jati hai — text message nahi jata. Ye muft hai. */
 function rollOf(s){ return s.roll || s.id; }
 function nextRollNumber(cls){
   var max=0;
@@ -1815,65 +2073,33 @@ function whatsappNumber(mobile){
   if(digits.length===10 && digits.charAt(0)==="3") return "92"+digits;
   return null;
 }
-function voucherMessage(s){
-  var lines=[
-    "Assalam-o-Alaikum!",
-    "*"+DB.school.name+", "+DB.school.city+"* ki taraf se fees ka voucher hai.",
-    "",
-    "*Bachay ka naam:* "+s.name,
-    "*Walid ka naam:* "+(s.father||"—"),
-    "*Class:* "+s.cls,
-    "*Roll Number:* "+rollOf(s),
-    "*Fees:* "+rs(s.fee),
-    "*Mahina:* "+voucherMonth(),
-    "*Aakhri tareekh:* "+voucherDueText(),
-    "*Haal:* "+(s.paid?"Fees jama ho gayi hai ✓":"Fees baqaya hai"),
-    "",
-    s.paid
-      ? "Fees jama ho chuki hai, shukriya!"
-      : "Meharbani kar ke aakhri tareekh se pehle fees office mein jama karwa dein. Shukriya!"
-  ];
-  return lines.join("\n");
+/* Voucher text message mein nahi jata — ek page ki PDF banti hai,
+   phir WhatsApp par PDF file parent ko jati hai */
+function voucherPdfBtnHTML(s,wide){
+  return '<button class="btn btn-pdf'+(wide?" wide":"")+'" data-pdf-voucher="'+s.id+'">'
+    + ICONS.pdf+'PDF Banao / PDF Bhejo</button>';
 }
-function whatsappVoucherLink(s){
-  var num=whatsappNumber(s.mobile);
-  if(!num) return null;
-  return "https://wa.me/"+num+"?text="+encodeURIComponent(voucherMessage(s));
-}
-function whatsappBtnHTML(s, wide){
-  var link=whatsappVoucherLink(s);
-  var cls="btn btn-whatsapp"+(wide?" wide":"");
-  if(link){
-    return '<a class="'+cls+'" href="'+esc(link)+'" target="_blank" rel="noopener">'
-      + ICONS.phone+'WhatsApp par Bhejo</a>';
-  }
-  return '<button class="'+cls+' off" data-wa-missing="'+s.id+'">'
-    + ICONS.phone+'WhatsApp par Bhejo</button>';
-}
-function bindWhatsappMissing(root){
-  Array.prototype.forEach.call(root.querySelectorAll("[data-wa-missing]"),function(btn){
+function bindPdfVoucherButtons(root){
+  Array.prototype.forEach.call(root.querySelectorAll("[data-pdf-voucher]"),function(btn){
     btn.addEventListener("click",function(){
-      toast("Parent ka mobile number theek nahi hai — pehle sahi number likho",true);
+      openVoucherPdf(studentById(Number(btn.getAttribute("data-pdf-voucher"))));
     });
   });
 }
 function openVoucherModal(id){
-  var s=studentById(id); if(!s) return;
-  var link=whatsappVoucherLink(s);
+  var s=studentById(id); if(!s || !canSeeStudent(s)) return;
   $("modalBox").innerHTML=
     voucherHTML(s)
-    + '<div style="margin-top:16px;display:grid;">'+whatsappBtnHTML(s,true)+'</div>'
-    + '<p class="wa-note">'+(link
-        ? "Parent ("+esc(s.mobile)+") ka WhatsApp khulega, message pehle se likha hoga — sirf <b>SEND</b> dabao. Ye <b>muft</b> hai."
-        : "Parent ka mobile number theek nahi hai, is liye WhatsApp nahi khul sakta. Pehle sahi mobile number likho.")
-    + '</p>'
+    + '<div class="parent-num"><span>Parent ka WhatsApp Number</span><strong>'+esc(s.mobile||"—")+'</strong></div>'
+    + '<div style="margin-top:14px;display:grid;">'+voucherPdfBtnHTML(s,true)+'</div>'
+    + '<p class="wa-note">Ek page ki <b>PDF</b> banegi — text message nahi jayega. PDF parent ke WhatsApp ('+esc(s.mobile)+') par bhejni hai. Ye <b>muft</b> hai.</p>'
     + '<div class="voucher-btns">'
     + (!s.paid?'<button class="btn btn-green" id="voucherPay">'+ICONS.check+'Fees Jama Karo</button>':"")
     + '<button class="btn btn-ghost'+(!s.paid?"":" only")+'" id="voucherClose">Band Karo</button>'
     + '</div>';
   $("modalBack").classList.remove("hidden");
   $("voucherClose").addEventListener("click",closeModal);
-  bindWhatsappMissing($("modalBox"));
+  bindPdfVoucherButtons($("modalBox"));
   var payBtn=$("voucherPay");
   if(payBtn) payBtn.addEventListener("click",function(){
     s.paid=true;
@@ -1883,10 +2109,399 @@ function openVoucherModal(id){
   });
 }
 
+/* ================= Ek Page Ki PDF (Report Card / Date Sheet / Voucher) =================
+   Parent ko jo bhi bhejna ho — report card, result card, date sheet
+   ya fees voucher — wo text message ki form mein NAHI jata, ek page
+   ki saaf safed PDF ki form mein jata hai.
+   PDF yahin phone par banti hai (koi server nahi chahiye): pehle ek
+   A4 page ki tasveer (canvas) banti hai, phir wo ek-page PDF file
+   mein band ho jati hai. Phir "WhatsApp par PDF Bhejo" se phone ka
+   share khulta hai — WhatsApp chuno, parent ka chat chuno, PDF file
+   chali jati hai. Jahan share na ho, wahan PDF download kar ke
+   parent ke WhatsApp chat mein attach kar sakte hain. */
+var PDF_W = 1240, PDF_H = 1754; /* A4 page, 150 dpi */
+function pdfCanvas(){
+  var c = document.createElement("canvas");
+  c.width = PDF_W; c.height = PDF_H;
+  var g = c.getContext("2d");
+  g.fillStyle = "#ffffff"; g.fillRect(0,0,PDF_W,PDF_H);
+  return { canvas:c, g:g };
+}
+function pdfRR(g,x,y,w,h,r){
+  g.beginPath();
+  g.moveTo(x+r,y);
+  g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r);
+  g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r);
+  g.closePath();
+}
+function pdfTxt(g,text,x,y,size,weight,color,align,maxW){
+  text = String(text==null?"":text);
+  g.textAlign = align||"left"; g.textBaseline = "middle";
+  var s = size;
+  g.font = weight+" "+s+"px Nunito, system-ui, sans-serif";
+  while(maxW && g.measureText(text).width > maxW && s > 17){
+    s -= 2; g.font = weight+" "+s+"px Nunito, system-ui, sans-serif";
+  }
+  g.fillStyle = color; g.fillText(text,x,y);
+  return s;
+}
+function pdfHeader(g,title,sub){
+  var grad = g.createLinearGradient(0,0,PDF_W,220);
+  grad.addColorStop(0,"#0b3a6e"); grad.addColorStop(1,"#1663c7");
+  g.fillStyle = grad; g.fillRect(0,0,PDF_W,220);
+  g.fillStyle = "#f59e0b"; g.fillRect(0,220,PDF_W,8);
+  pdfTxt(g,DB.school.name,PDF_W/2,80,62,900,"#ffffff","center",1080);
+  pdfTxt(g,DB.school.city,PDF_W/2,150,34,800,"#bcd9f5","center",1080);
+  g.font = "900 42px Nunito, system-ui, sans-serif";
+  var w = Math.min(1060, g.measureText(title).width + 96);
+  g.fillStyle = "#0b3a6e"; pdfRR(g,(PDF_W-w)/2,250,w,78,39); g.fill();
+  pdfTxt(g,title,PDF_W/2,291,42,900,"#ffffff","center",w-60);
+  if(sub) pdfTxt(g,sub,PDF_W/2,368,33,800,"#4a729e","center",1080);
+}
+function pdfFooter(g){
+  g.strokeStyle = "#cfe8ff"; g.lineWidth = 3;
+  g.beginPath(); g.moveTo(90,1676); g.lineTo(PDF_W-90,1676); g.stroke();
+  pdfTxt(g,DB.school.name+", "+DB.school.city+"  •  WhatsApp: "+(DB.school.whatsapp||"—"),
+    PDF_W/2,1712,28,800,"#7fa8cf","center",1080);
+}
+/* Label / value wali satrain ek halke neelay dabbe mein */
+function pdfInfoRows(g,rows,y){
+  var rowH = 66, h = rows.length*rowH + 24;
+  g.fillStyle = "#eef6ff"; pdfRR(g,90,y,PDF_W-180,h,22); g.fill();
+  g.strokeStyle = "#cfe8ff"; g.lineWidth = 2.5; pdfRR(g,90,y,PDF_W-180,h,22); g.stroke();
+  rows.forEach(function(r,i){
+    var cy = y + 12 + rowH*i + rowH/2;
+    pdfTxt(g,r[0],132,cy,31,800,"#4a729e","left",420);
+    pdfTxt(g,r[1],PDF_W-132,cy,37,900,"#0a2c50","right",600);
+    if(i < rows.length-1){
+      g.strokeStyle = "#b9d6f2"; g.lineWidth = 2; g.setLineDash([2,7]);
+      g.beginPath(); g.moveTo(132,y+12+rowH*(i+1)); g.lineTo(PDF_W-132,y+12+rowH*(i+1)); g.stroke();
+      g.setLineDash([]);
+    }
+  });
+  return y + h;
+}
+/* Chhote dabbe: upar label, neeche bari value (Class, Roll, ...) */
+function pdfInfoGrid(g,cells,y){
+  var gap = 18, w = (PDF_W-180-gap*(cells.length-1))/cells.length, h = 104;
+  cells.forEach(function(cell,i){
+    var x = 90 + i*(w+gap);
+    g.fillStyle = "#eef6ff"; pdfRR(g,x,y,w,h,20); g.fill();
+    g.strokeStyle = "#cfe8ff"; g.lineWidth = 2.5; pdfRR(g,x,y,w,h,20); g.stroke();
+    pdfTxt(g,cell[0],x+w/2,y+30,27,800,"#4a729e","center",w-24);
+    pdfTxt(g,cell[1],x+w/2,y+72,40,900,"#0a2c50","center",w-24);
+  });
+  return y + h;
+}
+function pdfSign(g,y,leftLabel,rightLabel){
+  g.strokeStyle = "#9ecdf5"; g.lineWidth = 3;
+  g.beginPath(); g.moveTo(120,y); g.lineTo(470,y); g.stroke();
+  g.beginPath(); g.moveTo(PDF_W-470,y); g.lineTo(PDF_W-120,y); g.stroke();
+  pdfTxt(g,leftLabel,295,y+34,28,800,"#4a729e","center",340);
+  pdfTxt(g,rightLabel,PDF_W-295,y+34,28,800,"#4a729e","center",340);
+}
+/* --- Report Card / Result Card ki PDF --- */
+function reportPdfCanvas(s,marks){
+  marks = marks || s.marks;
+  var total = marks.reduce(function(a,b){ return a+b; },0);
+  var max = SUBJECTS.length*100;
+  var pct = Math.round(total/max*100);
+  var grade = gradeOf(pct);
+  var classmates = DB.students.filter(function(x){ return x.cls===s.cls; });
+  var position = 1 + classmates.filter(function(x){
+    return x.id!==s.id && reportTotal(x) > total;
+  }).length;
+  var p = pdfCanvas(), g = p.g;
+  pdfHeader(g,"REPORT CARD","Tareekh: "+todayText()+"   •   Mahina: "+voucherMonth());
+  var y = pdfInfoRows(g,[
+    ["Bachay ka naam", s.name],
+    ["Walid ka naam", s.father||"—"]
+  ],402);
+  y = pdfInfoGrid(g,[
+    ["Class", s.cls],
+    ["Roll Number", String(rollOf(s))],
+    ["Class mein Position", position+" / "+classmates.length]
+  ],y+16);
+  /* Mazmoonon ke number wali table */
+  y += 26;
+  g.fillStyle = "#0b3a6e"; pdfRR(g,90,y,PDF_W-180,64,16); g.fill();
+  pdfTxt(g,"Mazmoon",132,y+33,32,900,"#ffffff","left",480);
+  pdfTxt(g,"Kul Number",660,y+33,29,900,"#ffffff","center",230);
+  pdfTxt(g,"Hasil Number",880,y+33,29,900,"#ffffff","center",230);
+  /* Grade wala khana aakhri kinare par */
+  pdfTxt(g,"Grade",PDF_W-132,y+33,32,900,"#ffffff","right",160);
+  y += 64;
+  SUBJECTS.forEach(function(subject,i){
+    var rowH = 68, cy = y + rowH/2;
+    g.fillStyle = i%2 ? "#ffffff" : "#eef6ff";
+    g.fillRect(90,y,PDF_W-180,rowH);
+    pdfTxt(g,subject,132,cy,36,900,"#0a2c50","left",480);
+    pdfTxt(g,"100",660,cy,36,800,"#4a729e","center",230);
+    pdfTxt(g,String(marks[i]),880,cy,40,900,"#0a2c50","center",230);
+    pdfTxt(g,gradeOf(marks[i]),PDF_W-132,cy,36,900,"#0a2c50","right",160);
+    y += rowH;
+  });
+  g.fillStyle = "#cfe8ff"; pdfRR(g,90,y,PDF_W-180,78,16); g.fill();
+  pdfTxt(g,"Kul Number",132,y+40,37,900,"#0b3a6e","left",480);
+  pdfTxt(g,String(max),660,y+40,37,900,"#0b3a6e","center",230);
+  pdfTxt(g,String(total),880,y+40,44,900,"#0b3a6e","center",230);
+  pdfTxt(g,grade,PDF_W-132,y+40,40,900,"#0b3a6e","right",160);
+  y += 78 + 24;
+  /* Kul / Feesad / Grade / Position ke dabbe */
+  var boxes = [
+    ["Kul Number", total+" / "+max],
+    ["Feesad", pct+"%"],
+    ["Grade", grade],
+    ["Position", position+" / "+classmates.length]
+  ];
+  var gap = 18, bw = (PDF_W-180-gap*3)/4, bh = 138;
+  boxes.forEach(function(b,i){
+    var x = 90 + i*(bw+gap);
+    g.fillStyle = "#0b3a6e"; pdfRR(g,x,y,bw,bh,22); g.fill();
+    pdfTxt(g,b[1],x+bw/2,y+52,46,900,"#ffffff","center",bw-20);
+    pdfTxt(g,b[0],x+bw/2,y+104,28,800,"#bcd9f5","center",bw-20);
+  });
+  y += bh + 22;
+  var remark = pct>=70 ? "Bachay ki mehnat bohat achi hai — isi tarah mehnat jaari rakhein. Shukriya!"
+    : pct>=50 ? "Bachay ki mehnat achi hai. Ghar par bhi parhai ka khayal rakhein. Shukriya!"
+    : "Bachay ko mazeed mehnat ki zaroorat hai. Meharbani kar ke school aa kar teacher se milein.";
+  g.fillStyle = "#fff7e8"; pdfRR(g,90,y,PDF_W-180,84,20); g.fill();
+  g.strokeStyle = "#f5c86b"; g.lineWidth = 2.5; pdfRR(g,90,y,PDF_W-180,84,20); g.stroke();
+  pdfTxt(g,remark,PDF_W/2,y+43,30,800,"#7a4a00","center",PDF_W-260);
+  pdfSign(g,y+168,"Class Teacher ke Dastakhat","Principal ke Dastakhat");
+  pdfFooter(g);
+  return p.canvas;
+}
+/* --- Date Sheet ki PDF --- */
+function dateSheetPdfCanvas(cls,student){
+  var entries = dsEntries(cls);
+  var p = pdfCanvas(), g = p.g;
+  var sub = cls + (student ? "   •   "+student.name+" (Roll No "+rollOf(student)+")" : "")
+    + "   •   Tareekh: "+todayText();
+  pdfHeader(g,"DATE SHEET",sub);
+  var y = 424;
+  g.fillStyle = "#0b3a6e"; pdfRR(g,90,y,PDF_W-180,72,16); g.fill();
+  pdfTxt(g,"Mazmoon",132,y+37,32,900,"#ffffff","left",300);
+  pdfTxt(g,"Imtihan ki Tareekh",470,y+37,32,900,"#ffffff","left",330);
+  pdfTxt(g,"Time",800,y+37,32,900,"#ffffff","left",200);
+  pdfTxt(g,"Kul Number",PDF_W-132,y+37,32,900,"#ffffff","right",200);
+  y += 72;
+  var n = Math.max(entries.length,1);
+  var rowH = Math.min(108, Math.floor(880/n));
+  entries.forEach(function(e,i){
+    var cy = y + rowH/2;
+    g.fillStyle = i%2 ? "#ffffff" : "#eef6ff";
+    g.fillRect(90,y,PDF_W-180,rowH);
+    pdfTxt(g,e.subject,132,cy,37,900,"#0a2c50","left",320);
+    pdfTxt(g,dateTextUrdu(e.date),470,cy,33,800,"#0a2c50","left",345);
+    pdfTxt(g,dsTimeText(e),800,cy,33,800,"#0a2c50","left",210);
+    pdfTxt(g,String(e.total),PDF_W-132,cy,37,900,"#0a2c50","right",180);
+    y += rowH;
+  });
+  y += 30;
+  g.fillStyle = "#fff7e8"; pdfRR(g,90,y,PDF_W-180,110,20); g.fill();
+  g.strokeStyle = "#f5c86b"; g.lineWidth = 2.5; pdfRR(g,90,y,PDF_W-180,110,20); g.stroke();
+  pdfTxt(g,"Meharbani kar ke bachay ko tayyari karwa kar waqt par school bhejein.",
+    PDF_W/2,y+38,31,800,"#7a4a00","center",PDF_W-260);
+  pdfTxt(g,"Imtihan wale din bacha apna pen, pencil aur scale zaroor laye. Shukriya!",
+    PDF_W/2,y+78,31,800,"#7a4a00","center",PDF_W-260);
+  pdfSign(g,y+212,"Class Teacher ke Dastakhat","Principal ke Dastakhat");
+  pdfFooter(g);
+  return p.canvas;
+}
+/* --- Fees Voucher ki PDF --- */
+function voucherPdfCanvas(s){
+  var p = pdfCanvas(), g = p.g;
+  pdfHeader(g,"FEE VOUCHER","Mahina: "+voucherMonth()+"   •   Tareekh: "+todayText());
+  var y = pdfInfoRows(g,[
+    ["Bachay ka naam", s.name],
+    ["Walid ka naam", s.father||"—"],
+    ["Parent ka WhatsApp", s.mobile||"—"]
+  ],402);
+  y = pdfInfoGrid(g,[
+    ["Class", s.cls],
+    ["Roll Number", String(rollOf(s))]
+  ],y+16);
+  y = pdfInfoGrid(g,[
+    ["Mahina", voucherMonth()],
+    ["Aakhri Tareekh", voucherDueText()]
+  ],y+16);
+  y += 26;
+  g.fillStyle = "#cfe8ff"; pdfRR(g,90,y,PDF_W-180,164,24); g.fill();
+  g.strokeStyle = "#9ecdf5"; g.lineWidth = 3; pdfRR(g,90,y,PDF_W-180,164,24); g.stroke();
+  pdfTxt(g,"Kul Fees",150,y+83,42,900,"#0b3a6e","left",380);
+  pdfTxt(g,rs(s.fee),PDF_W-150,y+83,74,900,"#0b3a6e","right",560);
+  y += 164 + 34;
+  /* JAMA / BAQAYA ki mohar */
+  g.save();
+  g.translate(PDF_W/2,y+62); g.rotate(-0.1);
+  var stampColor = s.paid ? "#0f8a44" : "#c62828";
+  g.strokeStyle = stampColor; g.lineWidth = 6;
+  pdfRR(g,-230,-58,460,116,20); g.stroke();
+  pdfTxt(g,s.paid?"JAMA ✓":"BAQAYA",0,2,58,900,stampColor,"center",420);
+  g.restore();
+  y += 160;
+  pdfTxt(g,s.paid ? "Fees jama ho chuki hai — Shukriya!"
+      : "Meharbani kar ke aakhri tareekh se pehle fees office mein jama karwa dein.",
+    PDF_W/2,y+30,32,800,"#4a729e","center",PDF_W-220);
+  pdfSign(g,y+150,"Office ke Dastakhat","Principal ke Dastakhat");
+  pdfFooter(g);
+  return p.canvas;
+}
+/* Canvas ki tasveer ko ek-page PDF file mein band karo */
+function pdfBlobFromJpeg(jpegBytes,imgW,imgH,title){
+  var enc = new TextEncoder();
+  var chunks = [], offsets = [], size = 0;
+  function push(data){
+    var b = typeof data==="string" ? enc.encode(data) : data;
+    chunks.push(b); size += b.length;
+  }
+  function obj(num,body){
+    offsets[num] = size;
+    push(num+" 0 obj\n"); push(body); push("\nendobj\n");
+  }
+  var safeTitle = String(title||"School PDF").replace(/[^\x20-\x7E]/g,"").replace(/([()\\])/g,"\\$1");
+  push("%PDF-1.4\n");
+  obj(1,"<< /Type /Catalog /Pages 2 0 R >>");
+  obj(2,"<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+  obj(3,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] "
+      + "/Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>");
+  var content = "q 595.28 0 0 841.89 0 0 cm /Im0 Do Q";
+  obj(4,"<< /Length "+content.length+" >>\nstream\n"+content+"\nendstream");
+  offsets[5] = size;
+  push("5 0 obj\n<< /Type /XObject /Subtype /Image /Width "+imgW+" /Height "+imgH
+     + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "
+     + jpegBytes.length+" >>\nstream\n");
+  push(jpegBytes);
+  push("\nendstream\nendobj\n");
+  obj(6,"<< /Title ("+safeTitle+") /Creator (City School System) >>");
+  var xrefAt = size;
+  var xref = "xref\n0 7\n0000000000 65535 f \n";
+  for(var i=1;i<=6;i++){
+    var off = String(offsets[i]);
+    while(off.length<10) off = "0"+off;
+    xref += off+" 00000 n \n";
+  }
+  push(xref+"trailer\n<< /Size 7 /Root 1 0 R /Info 6 0 R >>\nstartxref\n"+xrefAt+"\n%%EOF");
+  return new Blob(chunks,{type:"application/pdf"});
+}
+function pdfFileName(base){
+  var name = String(base||"School").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+  return (name||"School")+".pdf";
+}
+/* PDF ki jhalak dikhao — phir WhatsApp par bhejo ya download karo.
+   opts: { title, fileName, canvas, student } — student ho to parent
+   ka number saaf dikhta hai, taake sahi chat chuna jaye. */
+function openPdfModal(opts){
+  var make = function(){
+    var canvas = opts.canvas();
+    canvas.toBlob(function(jpeg){
+      if(!jpeg){ toast("PDF nahi ban saki — dobara koshish karo",true); return; }
+      jpeg.arrayBuffer().then(function(buf){
+        var blob = pdfBlobFromJpeg(new Uint8Array(buf),canvas.width,canvas.height,opts.title);
+        var file = null;
+        try{ file = new File([blob],opts.fileName,{type:"application/pdf"}); }catch(e){ file = null; }
+        var canShare = !!(file && navigator.share && navigator.canShare
+          && navigator.canShare({files:[file]}));
+        var s = opts.student;
+        var waNum = s ? whatsappNumber(s.mobile) : null;
+        var steps = canShare
+          ? '<div class="how-step"><span class="how-num">1</span><span>Hara <b>WhatsApp par PDF Bhejo</b> button dabao</span></div>'
+            + '<div class="how-step"><span class="how-num">2</span><span><b>WhatsApp</b> chuno, phir '+(s?"<b>"+esc(s.name)+"</b> ke parent ("+esc(s.mobile)+") ka chat":"parent ka chat")+' chuno</span></div>'
+            + '<div class="how-step"><span class="how-num">3</span><span>SEND dabao — text message nahi, <b>ek page ki PDF file</b> jayegi</span></div>'
+          : '<div class="how-step"><span class="how-num">1</span><span><b>PDF Download Karo</b> dabao — ek page ki PDF phone mein save ho jayegi</span></div>'
+            + (waNum
+              ? '<div class="how-step"><span class="how-num">2</span><span><b>Parent ka WhatsApp Kholo</b> dabao — '+(s?"<b>"+esc(s.name)+"</b> ke parent ("+esc(s.mobile)+")":"parent")+' ka chat khulega</span></div>'
+                + '<div class="how-step"><span class="how-num">3</span><span>WhatsApp mein <b>attach (📎)</b> se download ki hui PDF bhej do</span></div>'
+              : '<div class="how-step"><span class="how-num">2</span><span>WhatsApp kholo, parent ka chat chuno</span></div>'
+                + '<div class="how-step"><span class="how-num">3</span><span><b>Attach (📎)</b> se download ki hui PDF bhej do</span></div>');
+        $("modalBox").innerHTML =
+          '<h3>'+esc(opts.title)+'</h3>'
+          + '<p class="notice-body">Ek page ki saaf PDF tayyar hai — neeche dekh lo, phir parent ko bhejo.</p>'
+          + (s ? '<div class="parent-num"><span>Parent ka WhatsApp Number</span><strong>'+esc(s.mobile||"—")+'</strong></div>' : "")
+          + '<img class="pdf-preview" alt="'+esc(opts.title)+' ki PDF jhalak" src="'+canvas.toDataURL("image/jpeg",0.85)+'">'
+          + '<div style="margin-top:16px;">'+steps+'</div>'
+          + '<div class="modal-btns">'
+          + (canShare ? '<button class="btn btn-whatsapp only" id="pdfShareBtn">'+ICONS.phone+'WhatsApp par PDF Bhejo</button>' : "")
+          + '<button class="btn btn-pdf'+(canShare?"":" only")+'" id="pdfDownloadBtn">'+ICONS.pdf+'PDF Download Karo</button>'
+          + (waNum ? '<a class="btn btn-whatsapp" href="https://wa.me/'+waNum+'" target="_blank" rel="noopener">'+ICONS.phone+'Parent ka WhatsApp Kholo ('+esc(s.mobile)+')</a>' : "")
+          + '<button class="btn btn-ghost'+(waNum?"":" only")+'" id="pdfCloseBtn">Band Karo</button>'
+          + '</div>';
+        $("modalBack").classList.remove("hidden");
+        $("modalBox").scrollTop = 0;
+        $("pdfCloseBtn").addEventListener("click",closeModal);
+        $("pdfDownloadBtn").addEventListener("click",function(){
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url; a.download = opts.fileName;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function(){ URL.revokeObjectURL(url); },4000);
+          toast("PDF download ho gayi ✓ — "+opts.fileName);
+        });
+        var shareBtn = $("pdfShareBtn");
+        if(shareBtn) shareBtn.addEventListener("click",function(){
+          navigator.share({files:[file],title:opts.title}).then(function(){
+            toast("PDF bhej di gayi ✓");
+          }).catch(function(err){
+            if(err && err.name==="AbortError") return;
+            toast("Share nahi ho saka — PDF Download Karo dabao, phir WhatsApp mein attach kar do",true);
+          });
+        });
+      });
+    },"image/jpeg",0.92);
+  };
+  if(document.fonts && document.fonts.ready){
+    document.fonts.ready.then(make).catch(make);
+  }else{
+    make();
+  }
+}
+function openReportPdf(s,marks){
+  if(!s) return;
+  openPdfModal({
+    title:"Report Card — "+s.name,
+    fileName:pdfFileName("Report-Card-"+s.name+"-"+s.cls),
+    student:s,
+    canvas:function(){ return reportPdfCanvas(s,marks); }
+  });
+}
+function openVoucherPdf(s){
+  if(!s) return;
+  openPdfModal({
+    title:"Fee Voucher — "+s.name,
+    fileName:pdfFileName("Fee-Voucher-"+s.name+"-"+s.cls+"-"+voucherMonth()),
+    student:s,
+    canvas:function(){ return voucherPdfCanvas(s); }
+  });
+}
+function openDateSheetPdf(cls,student){
+  if(!cls || cls==="Sab"){ toast("Pehle upar se ek class chuno, phir us ki date sheet ki PDF banegi",true); return; }
+  if(!dsEntries(cls).length){ toast(cls+" ki date sheet abhi nahi bani",true); return; }
+  openPdfModal({
+    title:"Date Sheet — "+cls,
+    fileName:pdfFileName("Date-Sheet-"+cls),
+    student:student||null,
+    canvas:function(){ return dateSheetPdfCanvas(cls,student); }
+  });
+}
+/* Screen par likhe hue number (save se pehle bhi) PDF mein wahi jayein */
+function readMarksFrom(root,attr,fallback){
+  var marks = fallback.slice(), found = false;
+  Array.prototype.forEach.call(root.querySelectorAll("["+attr+"]"),function(inp){
+    var v = parseInt(inp.value.replace(/[^0-9]/g,""),10);
+    if(isNaN(v)) v = 0; if(v>100) v = 100;
+    marks[Number(inp.getAttribute(attr))] = v; found = true;
+  });
+  return found ? marks : fallback;
+}
+function pdfBtnHTML(id,label,wide){
+  return '<button class="btn btn-pdf'+(wide?" wide":"")+'" id="'+id+'">'+ICONS.pdf+(label||"PDF Banao / PDF Bhejo")+'</button>';
+}
+
 /* ================= Fees ================= */
 function renderFees(){
   var ft=feeTotals();
-  $("feesSub").textContent=voucherMonth()+" ki fees — "+ft.paidCount+" bachon ne di, "+ft.unpaidCount+" ki baqaya hai. Har bachay ka voucher neechay hai, WhatsApp par muft bhejo.";
+  $("feesSub").textContent=voucherMonth()+" ki fees — "+ft.paidCount+" bachon ne di, "+ft.unpaidCount+" ki baqaya hai. Har bachay ke voucher ki ek page ki PDF banao aur parent ke WhatsApp par muft bhejo.";
   $("feesStats").innerHTML=
     '<div class="card stat-card"><span class="tile t-green">'+ICONS.check+'</span>'
     + '<div class="stat-num">'+rs(ft.jama)+'</div><div class="stat-label">Fees Jama ('+ft.paidCount+' bachay)</div></div>'
@@ -1905,18 +2520,23 @@ function renderFees(){
     return '<div class="card row-card hazri-row">'
       + '<span class="avatar" style="background:'+avatarColor(s.id)+'">'+esc(initials(s.name))+'</span>'
       + '<span class="row-main"><span class="row-name">'+esc(s.name)+'</span>'
-      + '<span class="row-sub" style="display:block;">'+esc(s.cls)+' • Roll No '+rollOf(s)+' • '+rs(s.fee)+'</span></span>'
+      + '<span class="row-sub" style="display:block;">'+esc(s.cls)+' • Roll No '+rollOf(s)+' • '+rs(s.fee)
+      + '<br>Parent WhatsApp: <b style="color:#7bf0a8;">'+esc(s.mobile||"—")+'</b></span></span>'
       + '<span class="chip '+(s.paid?"chip-green":"chip-red")+'">'+(s.paid?"✓ Jama":"Baqaya")+'</span>'
       + '<span class="fee-actions">'
-      + whatsappBtnHTML(s,true)
-      + '<button class="btn btn-blue'+(s.paid?" wide":"")+'" data-voucher="'+s.id+'">'+ICONS.result+'Voucher Dekho</button>'
-      + (!s.paid?'<button class="btn btn-ghost" data-pay="'+s.id+'">'+ICONS.check+'Fees Jama Karo</button>':"")
+      + voucherPdfBtnHTML(s,true)
+      + '<button class="btn btn-blue" data-voucher="'+s.id+'">'+ICONS.result+'Voucher Dekho</button>'
+      + (!s.paid?'<button class="btn btn-ghost" data-pay="'+s.id+'">'+ICONS.check+'Fees Jama Karo</button>'
+                :'<button class="btn btn-ghost" data-student-profile="'+s.id+'">Parent Number</button>')
       + '</span></div>';
   }).join(""):'<div class="card empty">Is list mein koi bacha nahi hai.</div>';
   Array.prototype.forEach.call($("feesList").querySelectorAll("[data-voucher]"),function(btn){
     btn.addEventListener("click",function(){ openVoucherModal(Number(btn.getAttribute("data-voucher"))); });
   });
-  bindWhatsappMissing($("feesList"));
+  bindPdfVoucherButtons($("feesList"));
+  Array.prototype.forEach.call($("feesList").querySelectorAll("[data-student-profile]"),function(btn){
+    btn.addEventListener("click",function(){ openStudentModal(Number(btn.getAttribute("data-student-profile"))); });
+  });
   Array.prototype.forEach.call($("feesList").querySelectorAll("[data-pay]"),function(btn){
     btn.addEventListener("click",function(){
       var s=studentById(Number(btn.getAttribute("data-pay")));
@@ -1934,18 +2554,25 @@ function renderResult(){
   $("resultPickerWrap").classList.toggle("hidden",isParent);
   $("resultSub").textContent=isParent
     ? "Apne bachay ka natija"
-    : (canEdit?"Bacha chuno, number likho, phir save karo":"Bacha chuno, phir number dekho");
+    : (state.role==="teacher"&&myClass()
+        ? "Sirf aap ki class ("+myClass()+") ke bachay — bacha chuno, number likho, phir save karo"
+        : (canEdit?"Bacha chuno, number likho, phir save karo":"Bacha chuno, phir number dekho"));
   var s=null;
   if(isParent){
     s=studentById(state.parentChildId)||DB.students[0];
   }else{
-    if(!studentById(state.resultStudentId) && DB.students.length) state.resultStudentId=DB.students[0].id;
-    $("resultStudent").innerHTML=DB.students.map(function(x){
+    var resultStudents=visibleStudents();
+    if(!resultStudents.some(function(x){ return x.id===state.resultStudentId; })){
+      state.resultStudentId=resultStudents.length?resultStudents[0].id:null;
+    }
+    $("resultStudent").innerHTML=resultStudents.map(function(x){
       return '<option value="'+x.id+'"'+(x.id===state.resultStudentId?" selected":"")+'>'+esc(x.name)+' — '+esc(x.cls)+'</option>';
     }).join("");
     s=studentById(state.resultStudentId);
   }
-  if(!s){ $("resultCard").innerHTML='<div class="empty">Abhi koi bacha nahi hai.</div>'; return; }
+  if(!s || !canSeeStudent(s)){ $("resultCard").innerHTML='<div class="empty">'
+    + (state.role==="teacher"&&!myClass() ? "Aap ko abhi koi class nahi mili — Principal se class lein." : "Abhi koi bacha nahi hai.")
+    + '</div>'; return; }
   var total=s.marks.reduce(function(a,b){return a+b;},0);
   var max=SUBJECTS.length*100;
   var pct=Math.round(total/max*100);
@@ -1969,7 +2596,13 @@ function renderResult(){
     + '<div class="rs-box"><div class="rs-num" style="color:#ffd88a;">'+gradeOf(pct)+'</div><div class="rs-label">Grade</div></div>'
     + '</div>'
     + (canEdit?'<button class="btn btn-green btn-block" id="marksSave">'+ICONS.check+'Number Save Karo</button>':"")
+    + '<button class="btn btn-pdf btn-block" id="resultPdfBtn" style="margin-top:12px;">'+ICONS.pdf+'PDF Banao / PDF Bhejo</button>'
+    + (!isParent ? '<div class="parent-num"><span>Parent ka WhatsApp Number</span><strong>'+esc(s.mobile||"—")+'</strong></div>'
+                  + '<p class="wa-note">Result card ek page ki <b>PDF</b> mein parent ke WhatsApp par jayega — text message nahi.</p>' : "")
     + (can("reportcard")?'<button class="btn btn-blue btn-block" id="resultReportBtn" style="margin-top:12px;">'+ICONS.trophy+'Report Card Dekho</button>':"");
+  $("resultPdfBtn").addEventListener("click",function(){
+    openReportPdf(s,readMarksFrom($("resultCard"),"data-mark",s.marks));
+  });
   var reportBtn=$("resultReportBtn");
   if(reportBtn) reportBtn.addEventListener("click",function(){
     if(state.role!=="parent") state.reportStudentId=s.id;
@@ -2044,6 +2677,7 @@ function bindTestButtons(root){
     btn.addEventListener("click",function(){
       var t=testById(Number(btn.getAttribute("data-test")));
       if(!t) return;
+      if(state.role==="teacher" && t.cls!==myClass()) return;
       if(state.screen!=="tests"){
         state.testsClass=(state.role==="parent")?t.cls:t.cls;
         state.testsStatus="Sab";
@@ -2065,13 +2699,19 @@ function testsClassFilterHTML(){
 }
 function renderTests(){
   var isParent=state.role==="parent";
+  var meTest=currentTeacher();
   var child=isParent ? (studentById(state.parentChildId)||DB.students[0]) : null;
   if(isParent && child) state.testsClass=child.cls;
+  if(meTest) state.testsClass=myClass()||"Sab";
   $("testsSub").textContent=isParent && child
     ? child.name+" ("+child.cls+") ke test ka schedule aur purana record — kab test hai, aur ho chuke teston mein kitne number aaye."
-    : "Har class ke test ki tareekh yahan hai — teacher ko pehle se nazar aayega. Test ho jaye to us par dabao, number likho, record save ho jayega. Ek mahinay mein 20 ya 30 test hon, sab ka record yahin jama rahega.";
+    : meTest
+      ? (myClass()
+          ? "Sirf aap ki class ("+myClass()+") ke test — schedule bhi yahin banao, test ho jaye to number likho, record save ho jayega. Doosri class ke test aap ko nazar nahi aate."
+          : "Aap ko abhi koi class nahi mili — Principal se class lein, phir aap ki class ke test yahan nazar aayenge.")
+      : "Har class ke test ki tareekh yahan hai — teacher ko pehle se nazar aayega. Test ho jaye to us par dabao, number likho, record save ho jayega. Ek mahinay mein 20 ya 30 test hon, sab ka record yahin jama rahega.";
 
-  var classTests=testsOfClass(state.testsClass);
+  var classTests = meTest && !myClass() ? [] : testsOfClass(state.testsClass);
   var doneCount=classTests.filter(function(t){ return t.done; }).length;
   var overdueCount=classTests.filter(function(t){ return testStatus(t).key==="overdue"; }).length;
   var upcomingCount=classTests.length-doneCount-overdueCount;
@@ -2087,7 +2727,7 @@ function renderTests(){
       + '<div class="stat-num">'+s.num+'</div><div class="stat-label">'+s.label+'</div></div>';
   }).join("");
 
-  $("testsClassFilter").classList.toggle("hidden",isParent);
+  $("testsClassFilter").classList.toggle("hidden",isParent||!!meTest);
   $("testsClassFilter").innerHTML=testsClassFilterHTML();
   Array.prototype.forEach.call($("testsClassFilter").querySelectorAll("[data-tcls]"),function(btn){
     btn.addEventListener("click",function(){
@@ -2124,7 +2764,13 @@ function renderTests(){
   $("testsAddWrap").classList.toggle("hidden",!canEditTests());
   if(canEditTests()){
     var curClass=$("testClass").value;
-    fillClassSelect($("testClass"), curClass || (state.testsClass!=="Sab"?state.testsClass:"Class 10"));
+    if(meTest){
+      fillClassSelect($("testClass"), myClass(), myClass()?[myClass()]:[]);
+      $("testClass").disabled=true;
+    }else{
+      $("testClass").disabled=false;
+      fillClassSelect($("testClass"), curClass || (state.testsClass!=="Sab"?state.testsClass:"Class 10"));
+    }
     if(!$("testSubject").options.length){
       $("testSubject").innerHTML=SUBJECTS.map(function(s){
         return '<option value="'+s+'">'+s+'</option>';
@@ -2136,18 +2782,20 @@ function renderTests(){
   /* Bachay ka record */
   $("testRecordPickerWrap").classList.toggle("hidden",isParent);
   if(!isParent){
-    if(!studentById(state.testRecordStudentId) && DB.students.length){
-      var firstInClass=DB.students.filter(function(s){
+    var recordStudents=visibleStudents();
+    if(!recordStudents.some(function(x){ return x.id===state.testRecordStudentId; })){
+      var firstInClass=recordStudents.filter(function(s){
         return state.testsClass==="Sab" || s.cls===state.testsClass;
       })[0];
-      state.testRecordStudentId=(firstInClass||DB.students[0]).id;
+      state.testRecordStudentId=firstInClass?firstInClass.id:(recordStudents.length?recordStudents[0].id:null);
     }
-    $("testRecordStudent").innerHTML=DB.students.map(function(s){
+    $("testRecordStudent").innerHTML=recordStudents.map(function(s){
       return '<option value="'+s.id+'"'+(s.id===state.testRecordStudentId?" selected":"")+'>'
         + esc(s.name)+' — '+esc(s.cls)+'</option>';
     }).join("");
   }
-  renderTestRecord(isParent?child:studentById(state.testRecordStudentId));
+  var recordStudent=isParent?child:studentById(state.testRecordStudentId);
+  renderTestRecord(recordStudent && canSeeStudent(recordStudent) ? recordStudent : null);
 }
 $("testRecordStudent").addEventListener("change",function(){
   state.testRecordStudentId=Number(this.value);
@@ -2161,8 +2809,10 @@ $("testForm").addEventListener("submit",function(e){
   if(!topic){ toast("Chapter / topic likho — masalan Chapter 4",true); $("testTopic").focus(); return; }
   if(!date){ toast("Test ki tareekh chuno",true); $("testDate").focus(); return; }
   if(!total||total<=0){ toast("Kul number likho — masalan 25",true); $("testTotal").focus(); return; }
+  var testCls = state.role==="teacher" ? myClass() : $("testClass").value;
+  if(!testCls){ toast("Aap ko abhi koi class nahi mili — pehle Principal se class lein",true); return; }
   var t={
-    id:DB.nextTestId++, cls:$("testClass").value, subject:$("testSubject").value,
+    id:DB.nextTestId++, cls:testCls, subject:$("testSubject").value,
     topic:topic, date:date, total:total, done:false, marks:{}
   };
   DB.tests.push(t);
@@ -2170,7 +2820,8 @@ $("testForm").addEventListener("submit",function(e){
   var keepClass=t.cls, keepSubject=t.subject;
   this.reset();
   renderTests();
-  $("testClass").value=keepClass; $("testSubject").value=keepSubject; $("testDate").value=todayISO();
+  if(state.role!=="teacher") $("testClass").value=keepClass;
+  $("testSubject").value=keepSubject; $("testDate").value=todayISO();
   toast("Test schedule mein lag gaya — "+t.cls+", "+t.subject+", "+dateTextUrdu(t.date));
 });
 
@@ -2224,6 +2875,7 @@ function renderTestRecord(s){
 
 function openTestModal(id){
   var t=testById(id); if(!t) return;
+  if(state.role==="teacher" && t.cls!==myClass()) return;
   var st=testStatus(t);
   var students=DB.students.filter(function(s){ return s.cls===t.cls; });
   var html='<h3>'+esc(t.subject)+' Test</h3>'
@@ -2263,7 +2915,7 @@ function openTestModal(id){
   }
   html+='<div class="modal-btns">'
     + (canEditTests()
-        ? '<button class="btn btn-green" id="testMarksBtn">'+ICONS.check+(t.done?"Number Badlo":"Number Likho — Record Save Karo")+'</button>'
+        ? '<button class="btn btn-green" id="testMarksBtn">'+ICONS.check+(t.done?"Number Badlo":"Number Likho — Khud Save Hoga")+'</button>'
         : "")
     + '<button class="btn btn-ghost'+(canEditTests()?"":" only")+'" id="testCloseBtn">Band Karo</button>'
     + (canEditTests() && !t.done
@@ -2290,53 +2942,393 @@ function openTestModal(id){
   });
 }
 
+/* ================= Test Number Bharna — Asaan Tareeqa =================
+   1) Number likhte hi khud save ho jata hai (server par bhi khud
+      jata hai) aur khud aglay bachay par chala jata hai — alag
+      save button dabana nahi parta. Enter dabao to bhi agla bacha.
+      Ghair hazir ka khana khaali chhor kar Enter dabao.
+   2) Mic button daba kar bolo, maslan "Ali 45, Fatima 48" — app
+      naam pehchan kar number bhar deti hai. Galat samjhe to teacher
+      haath se theek kar sakta hai. Jahan mic kaam na kare, wahan
+      saaf message aata hai aur haath se likhna phir bhi chalta hai. */
+var marksVoiceRec = null, marksVoiceOn = false, marksVoiceApply = null;
+function stopMarksVoice(){
+  marksVoiceOn = false;
+  if(marksVoiceRec){
+    try{ marksVoiceRec.onend = null; marksVoiceRec.stop(); }catch(e){}
+    marksVoiceRec = null;
+  }
+  var btn = $("marksMicBtn");
+  if(btn){
+    btn.classList.remove("on");
+    btn.innerHTML = ICONS.mic + "Bol Kar Number Likho";
+  }
+}
+var VOICE_NUM_WORDS = {
+  zero:0,sifar:0,one:1,ek:1,two:2,do:2,three:3,teen:3,four:4,char:4,chaar:4,
+  five:5,paanch:5,panch:5,six:6,chhe:6,chay:6,seven:7,saat:7,eight:8,aath:8,
+  nine:9,nau:9,ten:10,dus:10,das:10,eleven:11,gyarah:11,twelve:12,barah:12,
+  thirteen:13,terah:13,fourteen:14,chaudah:14,fifteen:15,pandrah:15,
+  sixteen:16,solah:16,seventeen:17,satrah:17,eighteen:18,atharah:18,
+  nineteen:19,unnees:19,twenty:20,bees:20,ikkees:21,baees:22,teees:23,
+  chaubees:24,pachchees:25,chhabbees:26,sattaees:27,athaaees:28,untees:29,
+  thirty:30,tees:30,iktees:31,battees:32,taintees:33,chauntees:34,
+  paintees:35,chhattees:36,saintees:37,arhtees:38,untaalees:39,
+  forty:40,chalees:40,iktaalees:41,bayaalees:42,taintaalees:43,chavaalees:44,
+  paintaalees:45,paintalis:45,chhiyaalees:46,saintaalees:47,arhtaalees:48,unchaas:49,
+  fifty:50,pachaas:50,ikyaavan:51,baavan:52,tirpan:53,chauvan:54,pachpan:55,
+  chhappan:56,sattaavan:57,athaavan:58,unsath:59,
+  sixty:60,saath:60,iksath:61,baasath:62,tirsath:63,chaunsath:64,painsath:65,
+  chhiyaasath:66,sarsath:67,arsath:68,unhattar:69,
+  seventy:70,sattar:70,ikhattar:71,bahattar:72,tihattar:73,chauhattar:74,
+  pachhattar:75,chhihattar:76,sathattar:77,athhattar:78,unnaasi:79,
+  eighty:80,assi:80,ikyaasi:81,bayaasi:82,tiraasi:83,chauraasi:84,pachaasi:85,
+  chhiyaasi:86,sattaasi:87,athaasi:88,navaasi:89,
+  ninety:90,navve:90,ikyaanve:91,baanve:92,tiraanve:93,chauraanve:94,
+  pachaanve:95,chhiyaanve:96,sattaanve:97,athaanve:98,ninyaanve:99,
+  hundred:100,sau:100
+};
+function voiceTokens(text){
+  var s = String(text||"")
+    .replace(/[۰-۹]/g,function(c){ return String(c.charCodeAt(0)-1776); })
+    .replace(/[٠-٩]/g,function(c){ return String(c.charCodeAt(0)-1632); })
+    .toLowerCase().replace(/[^a-z0-9\s]/g," ");
+  return s.split(/\s+/).filter(function(w){ return w.length; });
+}
+function voiceNumberAt(tokens,i){
+  var w = tokens[i];
+  if(w==null) return null;
+  if(/^\d+$/.test(w)) return { value:parseInt(w,10), len:1 };
+  if(VOICE_NUM_WORDS.hasOwnProperty(w)){
+    var v = VOICE_NUM_WORDS[w];
+    /* "forty five" jaisi boli hui ginti */
+    if(v>=20 && v%10===0 && tokens[i+1] && VOICE_NUM_WORDS.hasOwnProperty(tokens[i+1])
+       && VOICE_NUM_WORDS[tokens[i+1]]>0 && VOICE_NUM_WORDS[tokens[i+1]]<10){
+      return { value:v+VOICE_NUM_WORDS[tokens[i+1]], len:2 };
+    }
+    return { value:v, len:1 };
+  }
+  return null;
+}
+/* Boli hui baat se naam + number nikalo: "Ali 45, Fatima 48" */
+function parseVoiceMarks(transcript,students,total){
+  var tokens = voiceTokens(transcript);
+  var firstCounts = {};
+  students.forEach(function(s){
+    var f = voiceTokens(s.name)[0];
+    firstCounts[f] = (firstCounts[f]||0)+1;
+  });
+  function nameAt(i){
+    var best = null;
+    students.forEach(function(s){
+      var parts = voiceTokens(s.name);
+      var full = parts.length>1 && parts.every(function(p,k){ return tokens[i+k]===p; });
+      if(full && (!best || parts.length>best.len)) best = { student:s, len:parts.length };
+    });
+    if(best) return best;
+    for(var k=0;k<students.length;k++){
+      var f = voiceTokens(students[k].name)[0];
+      if(tokens[i]===f && firstCounts[f]===1) return { student:students[k], len:1 };
+    }
+    return null;
+  }
+  var found = [], missed = [], i = 0;
+  while(i<tokens.length){
+    var nm = nameAt(i);
+    if(nm){
+      var got = null, j = i+nm.len;
+      while(j<tokens.length && j<i+nm.len+5 && !nameAt(j)){
+        var num = voiceNumberAt(tokens,j);
+        if(num){ got = num; break; }
+        j++;
+      }
+      if(got && got.value>=0 && got.value<=total){
+        found.push({ id:nm.student.id, name:nm.student.name, value:got.value });
+        i = j+got.len;
+      }else if(got){
+        missed.push(nm.student.name+" ke "+got.value+" number (kul "+total+" se zyada hain)");
+        i = j+got.len;
+      }else{
+        missed.push(nm.student.name+" ke number samajh nahi aaye");
+        i += nm.len;
+      }
+      continue;
+    }
+    if(firstCounts[tokens[i]]>1){
+      var after = voiceNumberAt(tokens,i+1);
+      if(after){
+        missed.push('"'+tokens[i]+'" naam ke ek se zyada bachay hain — poora naam bolo');
+        i += 1+after.len;
+        continue;
+      }
+    }
+    var lead = voiceNumberAt(tokens,i);
+    if(lead && nameAt(i+lead.len)){
+      var nm2 = nameAt(i+lead.len);
+      if(lead.value>=0 && lead.value<=total){
+        found.push({ id:nm2.student.id, name:nm2.student.name, value:lead.value });
+      }else{
+        missed.push(nm2.student.name+" ke "+lead.value+" number (kul "+total+" se zyada hain)");
+      }
+      i += lead.len + nm2.len;
+      continue;
+    }
+    i++;
+  }
+  /* Ek bachay ka naam do dafa aaye to aakhri number rakho */
+  var byId = {}, order = [];
+  found.forEach(function(f){
+    if(!byId[f.id]) order.push(f.id);
+    byId[f.id] = f;
+  });
+  return { found:order.map(function(id){ return byId[id]; }), missed:missed };
+}
 function openMarksEntry(t){
+  if(state.role==="teacher" && t.cls!==myClass()) return;
+  stopMarksVoice();
   var students=DB.students.filter(function(s){ return s.cls===t.cls; });
+  var voiceSupported = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  function exampleName(st){
+    if(!st) return "Ali";
+    var first = voiceTokens(st.name)[0]||"";
+    var dup = students.filter(function(x){ return voiceTokens(x.name)[0]===first; }).length>1;
+    var name = dup ? st.name : first;
+    return name.charAt(0).toUpperCase()+name.slice(1);
+  }
+  var exampleMarks1 = Math.max(1,Math.round(t.total*0.9));
+  var exampleMarks2 = Math.max(1,Math.round(t.total*0.8));
   var html='<h3>Number Likho</h3>'
     + '<div class="row-sub" style="margin-bottom:6px;">'+esc(t.cls)+' — '+esc(t.subject)+' ('+esc(t.topic)+')<br>'
     + dateTextUrdu(t.date)+' • Kul number: '+t.total+'</div>'
-    + '<p class="notice-body" style="margin-bottom:14px;">Har bachay ke number likho. Jo bacha ghair hazir tha, us ka khana khaali chhor do.</p>';
+    + '<p class="notice-body" style="margin-bottom:12px;">Number likhte hi <b>khud save</b> ho jayega aur <b>agla bacha khud aa jayega</b> — save button dabana nahi parega. '
+    + 'Jo bacha ghair hazir tha, us ka khana khaali chhor kar <b>Enter</b> dabao.</p>';
   if(!students.length){
     html+='<div class="empty">Is class mein abhi koi bacha nahi hai. Pehle admission karo.</div>'
       + '<div class="modal-btns"><button class="btn btn-ghost only" id="marksBackBtn">Wapis</button></div>';
   }else{
-    html+='<div class="list">'+students.map(function(s){
+    html+='<div class="card how-card" style="margin-bottom:14px;">'
+      + '<div class="how-title">Bol Kar Number Likho</div>'
+      + '<p class="notice-body">Mic wala button dabao aur bolo, maslan: <b>"'+esc(exampleName(students[0]))+" "+exampleMarks1
+      + (students[1] ? ", "+esc(exampleName(students[1]))+" "+exampleMarks2 : "")
+      + '"</b> — naam pehchan kar number khud bhar jayega. Galat samjhe to haath se theek kar lo.</p>'
+      + '<button class="btn btn-blue btn-block btn-mic" id="marksMicBtn" style="margin-top:12px;">'+ICONS.mic+'Bol Kar Number Likho</button>'
+      + '<p class="voice-status" id="marksVoiceStatus">'
+      + (voiceSupported ? "Mic dabao, phir naam aur number bolo."
+          : "Is phone/browser mein bol kar likhna kaam nahi kar raha — koi baat nahi, number haath se likho, likhte hi khud save ho jayega aur agla bacha aa jayega.")
+      + '</p></div>'
+      + '<p class="voice-status ok" id="marksSaveStatus">Har number likhte hi khud save ho jata hai ✓</p>'
+      + '<div class="list">'+students.map(function(s){
       var m=t.marks[s.id];
-      return '<div class="card row-card marks-entry-row" style="padding:12px 14px;">'
+      return '<div class="card row-card marks-entry-row" data-mrow="'+s.id+'" style="padding:12px 14px;">'
         + '<span class="avatar" style="background:'+avatarColor(s.id)+'">'+esc(initials(s.name))+'</span>'
         + '<span class="row-main"><span class="row-name">'+esc(s.name)+'</span>'
-        + '<span class="row-sub" style="display:block;">'+esc(s.cls)+'</span></span>'
-        + '<span class="marks-wrap"><input class="marks-input" data-tmark="'+s.id+'" inputmode="numeric" '
+        + '<span class="row-sub" style="display:block;">'+esc(s.cls)+' • Roll No '+rollOf(s)+'</span></span>'
+        + '<span class="marks-wrap"><input class="marks-input" data-tmark="'+s.id+'" inputmode="numeric" enterkeyhint="next" '
         + 'value="'+(typeof m==="number"?m:"")+'" placeholder="—" aria-label="'+esc(s.name)+' ke number">'
         + '<span style="color:var(--faint);font-weight:800;">/ '+t.total+'</span></span>'
         + '</div>';
     }).join("")+'</div>'
     + '<div class="modal-btns">'
-    + '<button class="btn btn-green" id="marksSaveBtn">'+ICONS.check+'Record Save Karo</button>'
+    + '<button class="btn btn-green" id="marksDoneBtn">'+ICONS.check+'Ho Gaya — Record Dekho</button>'
     + '<button class="btn btn-ghost" id="marksBackBtn">Wapis</button>'
     + '</div>';
   }
   $("modalBox").innerHTML=html;
   $("modalBack").classList.remove("hidden");
-  $("marksBackBtn").addEventListener("click",function(){ openTestModal(t.id); });
-  var sb=$("marksSaveBtn");
-  if(sb) sb.addEventListener("click",function(){
-    var marks={}, bad=null;
-    Array.prototype.forEach.call($("modalBox").querySelectorAll("[data-tmark]"),function(inp){
-      var raw=inp.value.trim();
-      if(raw===""){ marks[inp.getAttribute("data-tmark")]=null; return; }
-      var v=parseInt(raw.replace(/[^0-9]/g,""),10);
-      if(isNaN(v) || v<0 || v>t.total){ bad=inp; return; }
-      marks[inp.getAttribute("data-tmark")]=v;
-    });
-    if(bad){
-      toast("Number 0 se "+t.total+" ke darmiyan likho",true);
-      bad.focus(); return;
+  $("modalBox").scrollTop = 0;
+  $("marksBackBtn").addEventListener("click",function(){ stopMarksVoice(); openTestModal(t.id); });
+  if(!students.length) return;
+
+  var inputs = Array.prototype.slice.call($("modalBox").querySelectorAll("[data-tmark]"));
+  function studentOf(inp){
+    var id = Number(inp.getAttribute("data-tmark"));
+    for(var k=0;k<students.length;k++) if(students[k].id===id) return students[k];
+    return null;
+  }
+  function filledCount(){
+    return inputs.filter(function(inp){ return inp.value.trim()!==""; }).length;
+  }
+  function saveStatus(msg,isErr){
+    var el = $("marksSaveStatus");
+    if(!el) return;
+    el.textContent = msg;
+    el.className = "voice-status "+(isErr?"err":"ok");
+  }
+  /* Ek number khud save karo — DB badalte hi server par bhi khud jata hai */
+  function saveOne(inp,announce){
+    var s = studentOf(inp); if(!s) return true;
+    var raw = inp.value.trim();
+    if(raw===""){
+      delete t.marks[s.id];
+      inp.classList.remove("bad");
+      return true;
     }
-    t.marks=marks;
-    t.done=true;
-    closeModal();
+    var v = parseInt(raw.replace(/[^0-9]/g,""),10);
+    if(isNaN(v) || v<0 || v>t.total){
+      inp.classList.add("bad");
+      saveStatus(s.name+" ke number 0 se "+t.total+" ke darmiyan likho — ye save nahi hua",true);
+      return false;
+    }
+    inp.classList.remove("bad");
+    t.marks[s.id] = v;
+    t.done = true;
+    if(announce) saveStatus("✓ "+s.name+" ke "+v+" number save ho gaye ("+filledCount()+"/"+students.length+" bachay bhar gaye)");
+    return true;
+  }
+  function goNext(inp){
+    var idx = inputs.indexOf(inp);
+    var next = inputs[idx+1];
+    if(next){
+      next.focus(); next.select();
+      var row = next.closest ? next.closest(".marks-entry-row") : null;
+      if(row && row.scrollIntoView) row.scrollIntoView({block:"center",behavior:"smooth"});
+    }else{
+      saveStatus("✓ Sab bachon ke number bhar gaye aur save ho gaye — neeche Ho Gaya dabao");
+      var done = $("marksDoneBtn");
+      if(done) done.focus();
+    }
+  }
+  function valueComplete(v){
+    return v*10>t.total || String(v).length>=String(t.total).length;
+  }
+  inputs.forEach(function(inp){
+    var advanceTimer = null;
+    inp.addEventListener("input",function(){
+      inp.value = inp.value.replace(/[^0-9]/g,"").slice(0,3);
+      clearTimeout(advanceTimer);
+      if(!saveOne(inp,true)) return;
+      if(inp.value.trim()==="") return;
+      var v = parseInt(inp.value,10);
+      if(valueComplete(v)){
+        /* Thoda ruko taake galti ho to theek kar sako, phir agla bacha */
+        advanceTimer = setTimeout(function(){
+          if(document.activeElement===inp) goNext(inp);
+        },450);
+      }
+    });
+    inp.addEventListener("keydown",function(e){
+      if(e.key!=="Enter") return;
+      e.preventDefault();
+      clearTimeout(advanceTimer);
+      var s = studentOf(inp);
+      if(inp.value.trim()==="" && s){
+        t.marks[s.id] = null; /* ghair hazir */
+        t.done = true;
+        saveStatus("✓ "+s.name+" ghair hazir likh diya ("+filledCount()+"/"+students.length+" bachay bhar gaye)");
+        goNext(inp);
+      }else if(saveOne(inp,true)){
+        goNext(inp);
+      }
+    });
+    inp.addEventListener("blur",function(){ saveOne(inp,false); });
+  });
+  if(inputs.length && !inputs[0].value) inputs[0].focus();
+
+  /* --- Mic se bol kar number --- */
+  function voiceStatus(msg,isErr){
+    var el = $("marksVoiceStatus");
+    if(!el) return;
+    el.textContent = msg;
+    el.className = "voice-status"+(isErr?" err":"");
+  }
+  marksVoiceApply = function(transcript){
+    var res = parseVoiceMarks(transcript,students,t.total);
+    var applied = [];
+    res.found.forEach(function(f){
+      var inp = null;
+      inputs.forEach(function(x){ if(Number(x.getAttribute("data-tmark"))===f.id) inp = x; });
+      if(!inp) return;
+      inp.value = f.value;
+      saveOne(inp,false);
+      applied.push(f.name+" "+f.value);
+      var row = inp.closest ? inp.closest(".marks-entry-row") : null;
+      if(row){
+        row.classList.remove("flash");
+        void row.offsetWidth;
+        row.classList.add("flash");
+        if(row.scrollIntoView) row.scrollIntoView({block:"center",behavior:"smooth"});
+      }
+    });
+    if(applied.length){
+      saveStatus("✓ Bol kar bhar diye aur save ho gaye: "+applied.join(", ")+" ("+filledCount()+"/"+students.length+" bachay)");
+    }
+    var msg = applied.length
+      ? "✓ Samajh gaya: "+applied.join(", ")+". Galat ho to haath se theek kar lo, ya agla naam bolo."
+      : "Ye samajh nahi aaya: \""+transcript+"\" — naam aur number saaf bolo, maslan \""+exampleName(students[0])+" "+exampleMarks1+"\", ya haath se likh lo.";
+    if(res.missed.length) msg += " ("+res.missed.join("; ")+")";
+    voiceStatus(msg,!applied.length);
+  };
+  var micBtn = $("marksMicBtn");
+  if(micBtn) micBtn.addEventListener("click",function(){
+    if(marksVoiceOn){ stopMarksVoice(); voiceStatus("Bolna band kar diya. Number haath se bhi likh sakte ho — likhte hi khud save ho jata hai."); return; }
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(!SR){
+      voiceStatus("Is phone/browser mein bol kar likhna kaam nahi kar raha — koi baat nahi, number haath se likho, likhte hi khud save ho jayega aur agla bacha aa jayega.",true);
+      if(inputs.length) inputs[0].focus();
+      return;
+    }
+    var rec;
+    try{ rec = new SR(); }catch(e){
+      voiceStatus("Mic shuru nahi ho saka — number haath se likho, likhte hi khud save ho jayega.",true);
+      return;
+    }
+    marksVoiceRec = rec;
+    marksVoiceOn = true;
+    rec.lang = "en-PK";
+    rec.interimResults = true;
+    rec.continuous = true;
+    micBtn.classList.add("on");
+    micBtn.innerHTML = ICONS.mic + "Sun raha hoon… Band Karne Ke Liye Dabao";
+    voiceStatus("Sun raha hoon… naam aur number bolo, maslan \""+exampleName(students[0])+" "+exampleMarks1
+      + (students[1] ? ", "+exampleName(students[1])+" "+exampleMarks2 : "")+"\"");
+    rec.onresult = function(e){
+      for(var k=e.resultIndex;k<e.results.length;k++){
+        var transcript = e.results[k][0].transcript;
+        if(e.results[k].isFinal){
+          if(marksVoiceApply) marksVoiceApply(transcript);
+        }else{
+          voiceStatus("Sun raha hoon: \""+transcript+"\"…");
+        }
+      }
+    };
+    rec.onerror = function(e){
+      if(e.error==="no-speech" || e.error==="aborted") return;
+      stopMarksVoice();
+      if(e.error==="not-allowed" || e.error==="service-not-allowed"){
+        voiceStatus("Mic ki ijazat nahi mili — phone ki settings mein mic allow karo, ya number haath se likho, likhte hi khud save ho jayega.",true);
+      }else if(e.error==="network"){
+        voiceStatus("Internet ki wajah se bol kar likhna kaam nahi kar raha — number haath se likho, likhte hi khud save ho jayega aur agla bacha aa jayega.",true);
+      }else{
+        voiceStatus("Bol kar likhna kaam nahi kar raha — number haath se likho, likhte hi khud save ho jayega.",true);
+      }
+    };
+    rec.onend = function(){
+      /* Khamoshi par mic band ho jaye to khud dobara sunna shuru karo */
+      if(marksVoiceOn && marksVoiceRec===rec){
+        try{ rec.start(); }catch(e){ stopMarksVoice(); }
+      }
+    };
+    try{ rec.start(); }catch(e){
+      stopMarksVoice();
+      voiceStatus("Mic shuru nahi ho saka — number haath se likho, likhte hi khud save ho jayega.",true);
+    }
+  });
+
+  $("marksDoneBtn").addEventListener("click",function(){
+    stopMarksVoice();
+    var bad = null;
+    inputs.forEach(function(inp){
+      var s = studentOf(inp);
+      if(inp.value.trim()===""){
+        if(s && t.marks[s.id]===undefined) t.marks[s.id] = null; /* ghair hazir */
+      }else if(!saveOne(inp,false)){
+        bad = inp;
+      }
+    });
+    if(bad){ bad.focus(); bad.select(); return; }
+    t.done = true;
     renderTests();
+    openTestModal(t.id);
     toast("Record save ho gaya ✓ — "+t.cls+" "+t.subject+" test ke number mehfooz hain");
   });
 }
@@ -2346,8 +3338,8 @@ function openMarksEntry(t){
    Principal aur Office date sheet bana/badla sakte hain.
    Teacher ko date sheet nazar aati hai.
    Parent ko sirf apne bachay ki class ki date sheet nazar aati hai.
-   WhatsApp button se poori date sheet parent ko bheji ja sakti hai,
-   message pehle se likha hota hai — sirf SEND dabana hai. */
+   "PDF Banao / PDF Bhejo" se poori date sheet ki ek page ki PDF
+   banti hai aur WhatsApp par PDF file parent ko jati hai. */
 function canEditDateSheet(){ return state.role==="principal" || state.role==="office"; }
 function dsById(id){
   for(var i=0;i<DB.dateSheet.length;i++) if(DB.dateSheet[i].id===id) return DB.dateSheet[i];
@@ -2393,8 +3385,9 @@ function bindDsButtons(root){
     btn.addEventListener("click",function(){
       var e=dsById(Number(btn.getAttribute("data-ds")));
       if(!e) return;
+      if(state.role==="teacher" && e.cls!==myClass()) return;
       if(state.screen!=="datesheet"){
-        if(state.role!=="parent") state.dsClass=e.cls;
+        if(state.role!=="parent" && state.role!=="teacher") state.dsClass=e.cls;
         showScreen("datesheet");
       }else{
         openDateSheetModal(e.id);
@@ -2407,40 +3400,23 @@ function dsDuplicate(cls, subject, excludeId){
     return e.cls===cls && e.subject===subject && e.id!==excludeId;
   });
 }
-function dsMessage(cls){
-  var lines=[
-    "Assalam-o-Alaikum!",
-    "*"+DB.school.name+", "+DB.school.city+"* ki taraf se *"+cls+"* ke imtihan ki date sheet hai.",
-    ""
-  ];
-  dsEntries(cls).forEach(function(e){
-    lines.push("*"+e.subject+":* "+dateTextUrdu(e.date)+" • Time: "+dsTimeText(e)+" • Kul number: "+e.total);
-  });
-  lines.push("");
-  lines.push("Meharbani kar ke bachay ko tayyari karwa kar waqt par school bhejein. Shukriya!");
-  return lines.join("\n");
-}
-function dsWhatsappBtnHTML(cls, student){
-  var num=student ? whatsappNumber(student.mobile) : null;
-  if(num){
-    var link="https://wa.me/"+num+"?text="+encodeURIComponent(dsMessage(cls));
-    return '<a class="btn btn-whatsapp btn-block" href="'+esc(link)+'" target="_blank" rel="noopener">'
-      + ICONS.phone+'WhatsApp par Date Sheet Bhejo</a>';
-  }
-  return '<button class="btn btn-whatsapp off btn-block" data-wa-missing="'+(student?student.id:"")+'">'
-    + ICONS.phone+'WhatsApp par Date Sheet Bhejo</button>';
-}
 function renderDateSheet(){
   var isParent=state.role==="parent";
+  var meDs=currentTeacher();
   var child=isParent ? (studentById(state.parentChildId)||DB.students[0]) : null;
   if(isParent && child) state.dsClass=child.cls;
+  if(meDs) state.dsClass=myClass()||"Sab";
   $("dsSub").textContent=isParent && child
     ? child.name+" ("+child.cls+") ke imtihan ki date sheet — kis mazmoon ka imtihan kis tareekh aur kis time hai."
-    : canEditDateSheet()
+    : meDs
+      ? (myClass()
+          ? "Sirf aap ki class ("+myClass()+") ki date sheet — kis mazmoon ka imtihan kis tareekh aur kis time hai."
+          : "Aap ko abhi koi class nahi mili — Principal se class lein.")
+      : canEditDateSheet()
       ? "Imtihan ki date sheet yahan banao aur badlo — Teacher aur Parent ko foran nazar aayegi. Kisi imtihan par dabao to badal ya hata sakte ho."
       : "Imtihan ki date sheet — kis mazmoon ka imtihan kis tareekh aur kis time hai.";
 
-  var entries=dsEntries(state.dsClass);
+  var entries = meDs && !myClass() ? [] : dsEntries(state.dsClass);
   var today=todayISO();
   var stats=[
     {icon:"calendar",tile:"t-cyan", num:entries.length,
@@ -2454,8 +3430,8 @@ function renderDateSheet(){
       + '<div class="stat-num">'+s.num+'</div><div class="stat-label">'+s.label+'</div></div>';
   }).join("");
 
-  $("dsClassFilter").classList.toggle("hidden",isParent);
-  if(!isParent){
+  $("dsClassFilter").classList.toggle("hidden",isParent||!!meDs);
+  if(!isParent && !meDs){
     var present=CLASSES.filter(function(c){
       return DB.dateSheet.some(function(e){ return e.cls===c; })
           || DB.students.some(function(s){ return s.cls===c; });
@@ -2481,16 +3457,21 @@ function renderDateSheet(){
       + '</div>';
   bindDsButtons($("dsList"));
 
-  /* WhatsApp par parent ko bhejo — sirf staff ke liye */
+  /* Date sheet ki ek page ki PDF — parent ko WhatsApp par PDF jati hai, text nahi */
   var waWrap=$("dsWaWrap");
-  if(isParent){
-    waWrap.innerHTML="";
-  }else if(state.dsClass==="Sab"){
+  if(state.dsClass==="Sab"){
     waWrap.innerHTML='<div class="card how-card ds-wa-card">'
-      + '<div class="how-title">Date Sheet WhatsApp Par Bhejo (Muft)</div>'
-      + '<p class="notice-body">Upar se pehle ek class chuno, phir us class ke parent ko poori date sheet WhatsApp par bhej sakte ho.</p></div>';
+      + '<div class="how-title">Date Sheet Ki PDF Banao / Parent Ko Bhejo (Muft)</div>'
+      + '<p class="notice-body">Upar se pehle ek class chuno, phir us class ki poori date sheet ki ek page ki PDF bana kar parent ke WhatsApp par bhej sakte ho.</p></div>';
   }else if(!entries.length){
     waWrap.innerHTML="";
+  }else if(isParent){
+    waWrap.innerHTML='<div class="card how-card ds-wa-card">'
+      + '<div class="how-title">Date Sheet Ki PDF</div>'
+      + '<p class="notice-body">Apne bachay ki class ki poori date sheet ek page ki PDF mein download kar lo.</p>'
+      + '<button class="btn btn-pdf btn-block" id="dsPdfBtn" style="margin-top:14px;">'+ICONS.pdf+'PDF Banao / PDF Bhejo</button>'
+      + '</div>';
+    $("dsPdfBtn").addEventListener("click",function(){ openDateSheetPdf(state.dsClass,child); });
   }else{
     var classStudents=DB.students.filter(function(s){ return s.cls===state.dsClass; });
     if(!classStudents.some(function(s){ return s.id===state.dsStudentId; })){
@@ -2498,27 +3479,30 @@ function renderDateSheet(){
     }
     var recipient=studentById(state.dsStudentId);
     waWrap.innerHTML='<div class="card how-card ds-wa-card">'
-      + '<div class="how-title">Date Sheet WhatsApp Par Bhejo (Muft)</div>'
-      + '<div class="how-step"><span class="how-num">1</span><span>Bacha chuno — date sheet us ke <b>parent</b> ko jayegi</span></div>'
-      + '<div class="how-step"><span class="how-num">2</span><span>Hara <b>WhatsApp</b> button dabao, message tayyar likha hoga</span></div>'
-      + '<div class="how-step"><span class="how-num">3</span><span>WhatsApp khulega — sirf <b>SEND</b> dabao</span></div>'
+      + '<div class="how-title">Date Sheet Ki PDF Banao / Parent Ko Bhejo (Muft)</div>'
+      + '<div class="how-step"><span class="how-num">1</span><span>Bacha chuno — date sheet ki PDF us ke <b>parent</b> ko jayegi</span></div>'
+      + '<div class="how-step"><span class="how-num">2</span><span><b>PDF Banao / PDF Bhejo</b> dabao — ek page ki PDF banegi</span></div>'
+      + '<div class="how-step"><span class="how-num">3</span><span>WhatsApp mein parent ka chat chuno — text nahi, <b>PDF file</b> jayegi</span></div>'
       + (classStudents.length
           ? '<label class="f-label" for="dsWaStudent">Kis bachay ke parent ko bhejna hai?</label>'
             + '<select class="f-input" id="dsWaStudent">'
             + classStudents.map(function(s){
                 return '<option value="'+s.id+'"'+(recipient&&s.id===recipient.id?" selected":"")+'>'
-                  + esc(s.name)+' — '+esc(s.cls)+' (Parent: '+esc(s.mobile)+')</option>';
+                  + esc(s.name)+' — '+esc(s.cls)+' (Parent WhatsApp: '+esc(s.mobile)+')</option>';
               }).join("")
             + '</select>'
-            + dsWhatsappBtnHTML(state.dsClass, recipient)
-          : '<p class="notice-body" style="margin-top:12px;">Is class mein abhi koi bacha nahi hai, is liye bhejne ke liye koi parent nahi hai.</p>')
+            + (recipient ? '<div class="parent-num"><span>Parent ka WhatsApp Number</span><strong>'+esc(recipient.mobile||"—")+'</strong></div>' : "")
+          : '<p class="notice-body" style="margin-top:12px;">Is class mein abhi koi bacha nahi hai, is liye bhejne ke liye koi parent nahi hai — phir bhi PDF bana sakte ho.</p>')
+      + '<button class="btn btn-pdf btn-block" id="dsPdfBtn" style="margin-top:14px;">'+ICONS.pdf+'PDF Banao / PDF Bhejo</button>'
       + '</div>';
     var waSel=$("dsWaStudent");
     if(waSel) waSel.addEventListener("change",function(){
       state.dsStudentId=Number(waSel.value);
       renderDateSheet();
     });
-    bindWhatsappMissing(waWrap);
+    $("dsPdfBtn").addEventListener("click",function(){
+      openDateSheetPdf(state.dsClass,studentById(state.dsStudentId));
+    });
   }
 
   /* Naya imtihan lagana — sirf Principal aur Office */
@@ -2539,9 +3523,11 @@ function renderDateSheet(){
   }
   $("dsNote").textContent=isParent
     ? "Ye sirf aap ke bachay ki class ki date sheet hai."
+    : meDs
+      ? "Ye sirf aap ki class ki date sheet hai. Date sheet Principal ya Office banata hai, aap is ki PDF bana kar parent ke WhatsApp par bhej sakte hain."
     : canEditDateSheet()
       ? "Date sheet tum khud bana aur badal sakte ho — kisi ko kehna nahi parega. Record server par save hota hai, sab phone par dikhta hai."
-      : "Date sheet Principal ya Office banata hai. Tum parent ko WhatsApp par bhej sakte ho.";
+      : "Date sheet Principal ya Office banata hai. Tum is ki PDF bana kar parent ke WhatsApp par bhej sakte ho.";
 }
 function dsValidate(cls, subject, date, start, end, total, excludeId){
   if(!date) return "Imtihan ki tareekh chuno";
@@ -2571,6 +3557,7 @@ $("dsForm").addEventListener("submit",function(e){
 });
 function openDateSheetModal(id){
   var e=dsById(id); if(!e) return;
+  if(state.role==="teacher" && e.cls!==myClass()) return;
   var st=dsStatus(e);
   $("modalBox").innerHTML='<h3>'+esc(e.subject)+' Ka Imtihan</h3>'
     + '<div class="row-sub" style="margin-bottom:8px;">'+esc(e.cls)+' ki date sheet</div>'
@@ -2655,7 +3642,8 @@ function openDateSheetEdit(e){
    Teacher (aur Principal) number khud bhar sakta hai, ya test
    record se number la sakta hai — har mazmoon ke ho chuke teston
    ki ausat feesad report card ke number ban jati hai.
-   Report card WhatsApp button se parent ko bheja ja sakta hai.
+   "PDF Banao / PDF Bhejo" se ek page ki PDF banti hai aur
+   WhatsApp par PDF file parent ko jati hai — text message nahi.
    Parent ko sirf apne bachay ka report card nazar aata hai —
    na doosray bachay, na position list. */
 function canEditReport(){ return state.role==="teacher" || state.role==="principal"; }
@@ -2679,43 +3667,6 @@ function meritOf(cls){
     var r=reportOf(s);
     return { student:s, total:r.total, pct:r.pct, grade:r.grade, position:r.position };
   });
-}
-function reportMessage(s){
-  var r=reportOf(s);
-  var lines=[
-    "Assalam-o-Alaikum!",
-    "*"+DB.school.name+", "+DB.school.city+"* ki taraf se aap ke bachay ka report card hai.",
-    "",
-    "*Bachay ka naam:* "+s.name,
-    "*Walid ka naam:* "+(s.father||"—"),
-    "*Class:* "+s.cls,
-    "*Roll Number:* "+rollOf(s),
-    "*Mahina:* "+voucherMonth(),
-    ""
-  ];
-  SUBJECTS.forEach(function(subject,i){
-    lines.push("*"+subject+":* "+s.marks[i]+" / 100");
-  });
-  lines.push("");
-  lines.push("*Kul Number:* "+r.total+" / "+r.max);
-  lines.push("*Feesad:* "+r.pct+"%");
-  lines.push("*Grade:* "+r.grade);
-  lines.push("*Class mein Position:* "+r.position+" / "+r.kul);
-  lines.push("");
-  lines.push(r.pct>=50
-    ? "Bachay ki mehnat achi hai. Ghar par bhi parhai ka khayal rakhein. Shukriya!"
-    : "Bachay ko mazeed mehnat ki zaroorat hai. Meharbani kar ke school aa kar teacher se milein. Shukriya!");
-  return lines.join("\n");
-}
-function reportWhatsappBtnHTML(s){
-  var num=whatsappNumber(s.mobile);
-  if(num){
-    var link="https://wa.me/"+num+"?text="+encodeURIComponent(reportMessage(s));
-    return '<a class="btn btn-whatsapp wide" href="'+esc(link)+'" target="_blank" rel="noopener">'
-      + ICONS.phone+'WhatsApp par Parent Ko Bhejo</a>';
-  }
-  return '<button class="btn btn-whatsapp off wide" data-wa-missing="'+s.id+'">'
-    + ICONS.phone+'WhatsApp par Parent Ko Bhejo</button>';
 }
 function reportCardHTML(s, canEdit){
   var r=reportOf(s);
@@ -2767,21 +3718,26 @@ function renderReportCard(){
       ? s.name+" ("+s.cls+") ka report card — number, feesad, grade aur class mein position."
       : "Apne bachay ka report card";
   }else{
-    if(!studentById(state.reportStudentId) && DB.students.length){
-      state.reportStudentId=DB.students[0].id;
+    var reportStudents=visibleStudents();
+    if(!reportStudents.some(function(x){ return x.id===state.reportStudentId; })){
+      state.reportStudentId=reportStudents.length?reportStudents[0].id:null;
     }
-    $("reportStudent").innerHTML=DB.students.map(function(x){
+    $("reportStudent").innerHTML=reportStudents.map(function(x){
       return '<option value="'+x.id+'"'+(x.id===state.reportStudentId?" selected":"")+'>'
         + esc(x.name)+' — '+esc(x.cls)+' (Roll No '+rollOf(x)+')</option>';
     }).join("");
     s=studentById(state.reportStudentId);
-    $("reportSub").textContent=canEdit
+    $("reportSub").textContent=state.role==="teacher"&&myClass()
+      ? "Sirf aap ki class ("+myClass()+") ke report card — bacha chuno, har mazmoon ke number likho ya test record se lao, phir save karo."
+      : canEdit
       ? "Bacha chuno, har mazmoon ke number likho ya test record se lao, phir save karo. Kul number, feesad, grade aur position khud ban jayegi."
-      : "Bacha chuno aur us ka report card dekho — number, feesad, grade aur class mein position. WhatsApp button se parent ko bhej bhi sakte ho.";
+      : "Bacha chuno aur us ka report card dekho — number, feesad, grade aur class mein position. PDF bana kar parent ke WhatsApp par bhej bhi sakte ho.";
   }
   var box=$("reportCardBox");
-  if(!s){
-    box.innerHTML='<div class="card empty">Abhi koi bacha nahi hai.</div>';
+  if(!s || !canSeeStudent(s)){
+    box.innerHTML='<div class="card empty">'
+      + (state.role==="teacher"&&!myClass() ? "Aap ko abhi koi class nahi mili — Principal se class lein." : "Abhi koi bacha nahi hai.")
+      + '</div>';
     $("meritHead").classList.add("hidden");
     $("meritList").innerHTML="";
     $("reportNote").textContent="";
@@ -2794,12 +3750,15 @@ function renderReportCard(){
           + '<button class="btn btn-blue" id="reportFromTests" style="background:linear-gradient(180deg,#818cf8,#4f46e5);">'
           + ICONS.test+'Test Record Se Number Lao</button>'
         : "")
-    + (!isParent ? reportWhatsappBtnHTML(s) : "")
+    + pdfBtnHTML("reportPdfBtn","PDF Banao / PDF Bhejo",true)
     + '</div>'
     + (!isParent
-        ? '<p class="wa-note">Parent ('+esc(s.mobile)+') ka WhatsApp khulega, report card ka message pehle se likha hoga — sirf <b>SEND</b> dabao. Ye <b>muft</b> hai.</p>'
-        : "");
-  bindWhatsappMissing(box);
+        ? '<div class="parent-num"><span>Parent ka WhatsApp Number</span><strong>'+esc(s.mobile||"—")+'</strong></div>'
+          + '<p class="wa-note">Ek page ki <b>PDF</b> banegi — text message nahi jayega. PDF parent ke WhatsApp par bhejni hai. Ye <b>muft</b> hai.</p>'
+        : '<p class="wa-note">Ek page ki <b>PDF</b> bana kar download kar lo ya WhatsApp par bhej do.</p>');
+  $("reportPdfBtn").addEventListener("click",function(){
+    openReportPdf(s,readMarksFrom(box,"data-report-mark",s.marks));
+  });
   var saveBtn=$("reportSave");
   if(saveBtn) saveBtn.addEventListener("click",function(){
     Array.prototype.forEach.call(box.querySelectorAll("[data-report-mark]"),function(inp){
@@ -3067,7 +4026,11 @@ function ttKonKahanHTML(periodIdx){
   if(!DB.teachers.length){
     return '<div class="card empty" style="grid-column:1/-1;">Abhi koi teacher nahi hai. Principal ya Office Ustad wale hisay se naya teacher add kar sakta hai.</div>';
   }
-  return DB.teachers.map(function(t,ti){
+  var ttList = state.role==="teacher" && currentTeacher()
+    ? DB.teachers.map(function(t,ti){ return {t:t,ti:ti}; }).filter(function(x){ return x.t.id===state.teacherId; })
+    : DB.teachers.map(function(t,ti){ return {t:t,ti:ti}; });
+  return ttList.map(function(x){
+    var t=x.t, ti=x.ti;
     var list=assignedClasses(t.id,periodIdx);
     var chip = list.length>1
       ? '<span class="chip chip-red">⚠ '+esc(list.join(" + "))+' — do class mein hai!</span>'
@@ -3096,7 +4059,9 @@ function ttSchedRowHTML(e, mainText, subText){
 function bindTtTeacherButtons(root){
   Array.prototype.forEach.call(root.querySelectorAll("[data-tt-teacher]"),function(btn){
     btn.addEventListener("click",function(){
-      state.ttTeacher=Number(btn.getAttribute("data-tt-teacher"));
+      var idx=Number(btn.getAttribute("data-tt-teacher"));
+      if(state.role==="teacher" && (!DB.teachers[idx] || DB.teachers[idx].id!==state.teacherId)) return;
+      state.ttTeacher=idx;
       if(state.screen!=="timetable") showScreen("timetable");
       else renderTimetable();
       setTimeout(function(){
@@ -3108,8 +4073,13 @@ function bindTtTeacherButtons(root){
 }
 function renderTimetable(){
   var role=state.role;
+  var meTt=currentTeacher();
+  if(meTt){
+    state.ttTeacher=DB.teachers.indexOf(meTt);
+    if(myClass()) state.ttClass=myClass();
+  }
   $("ttSub").textContent =
-    role==="teacher" ? "Apna naam chuno — poora din ka schedule nazar aayega: kis time kis class mein jana hai, konsa mazmoon parhana hai."
+    role==="teacher" ? "Sirf aap ka schedule — kis time kis class mein jana hai, konsa mazmoon parhana hai. Neeche aap ki class ("+(myClass()||"koi class nahi")+") ka time table bhi hai."
     : role==="parent" ? "Apne bachay ki class ka time table — kis time konsa teacher aayega aur konsa mazmoon parhayega."
     : "Har teacher ka schedule — is waqt kon kis class mein konsa mazmoon parha raha hai, sab yahan saaf nazar aayega.";
   $("ttTeacherHead").textContent = role==="teacher" ? "Mera Poora Din Ka Schedule" : "Teacher Ka Poora Din";
@@ -3147,8 +4117,10 @@ function renderTimetable(){
   $("ttKonList").innerHTML=ttKonKahanHTML(eff);
   bindTtTeacherButtons($("ttKonList"));
 
-  /* Ek teacher ka poora din */
-  $("ttTeacherSelect").innerHTML=DB.teachers.map(function(t,ti){
+  /* Ek teacher ka poora din — teacher ko sirf apna naam */
+  var ttTeachers = meTt ? [meTt] : DB.teachers;
+  $("ttTeacherSelect").innerHTML=ttTeachers.map(function(t){
+    var ti=DB.teachers.indexOf(t);
     return '<option value="'+ti+'"'+(ti===state.ttTeacher?" selected":"")+'>'
       + esc(t.name)+' — '+esc(t.subject)+'</option>';
   }).join("");
@@ -3165,8 +4137,9 @@ function renderTimetable(){
             + (list.length>1 ? " • ⚠ Ek waqt mein do class mein hai!" : ""));
       }).join("");
 
-  /* Ek class ka time table */
-  $("ttClassSelect").innerHTML=TT_CLASSES.map(function(c){
+  /* Ek class ka time table — teacher ko sirf apni class */
+  var ttClasses = meTt && myClass() ? [myClass()] : TT_CLASSES;
+  $("ttClassSelect").innerHTML=ttClasses.map(function(c){
     return '<option value="'+c+'"'+(c===state.ttClass?" selected":"")+'>'+c+'</option>';
   }).join("");
   $("ttClassList").innerHTML=TT_DAY.map(function(e){
@@ -3346,9 +4319,12 @@ $("ttTimeReset").addEventListener("click",function(){
   toast("Purana time wapis aa gaya — 8:00 se 12:20");
 });
 $("ttTeacherSelect").addEventListener("change",function(){
-  state.ttTeacher=Number(this.value); renderTimetable();
+  var idx=Number(this.value);
+  if(state.role==="teacher" && (!DB.teachers[idx] || DB.teachers[idx].id!==state.teacherId)){ renderTimetable(); return; }
+  state.ttTeacher=idx; renderTimetable();
 });
 $("ttClassSelect").addEventListener("change",function(){
+  if(state.role==="teacher" && this.value!==myClass()){ renderTimetable(); return; }
   state.ttClass=this.value; renderTimetable();
 });
 /* Har minute live haal taaza karo, agar time table khula hai */
@@ -3372,6 +4348,16 @@ function ttHomeHTML(){
   }else{
     line="Aaj school ka waqt khatam ho gaya ("+fmtTime(schoolStart())+" – "+fmtTime(schoolEnd())+"). Period 1 mein har teacher yahan hota hai:";
   }
+  if(state.role==="teacher" && currentTeacher()){
+    line = now.state==="period"
+      ? "Period "+now.entry.n+" chal raha hai ("+fmtRange(now.entry)+") — is waqt aap yahan hain:"
+      : line;
+    return '<h3 class="section-head">Mera Time Table — Main Kahan Parha Raha Hoon?</h3>'
+      + '<p class="screen-sub" style="margin-bottom:12px;">'+line+'</p>'
+      + '<div class="list two">'+ttKonKahanHTML(eff)+'</div>'
+      + '<button class="btn btn-blue btn-block" data-go="timetable" style="margin-top:14px;">'
+      + ICONS.clock+'Mera Poora Time Table Dekho</button>';
+  }
   return '<h3 class="section-head">Time Table — Kon Kahan Parha Raha Hai?</h3>'
     + '<p class="screen-sub" style="margin-bottom:12px;">'+line+'</p>'
     + '<div class="list two">'+ttKonKahanHTML(eff)+'</div>'
@@ -3387,7 +4373,7 @@ function noticeHTML(n){
     + '<p class="notice-body">'+esc(n.body)+'</p></div>';
 }
 function renderNotices(){
-  $("noticeList").innerHTML=DB.notices.length?DB.notices.map(noticeHTML).join("")
+  $("noticeList").innerHTML=visibleNotices().length?visibleNotices().map(noticeHTML).join("")
     :'<div class="card empty">Abhi koi notice nahi hai.</div>';
   $("noticeFormWrap").classList.toggle("hidden",!(state.role==="principal"||state.role==="office"));
 }
@@ -3403,7 +4389,16 @@ $("noticeForm").addEventListener("submit",function(e){
 
 /* ================= Teacher Hazri + Tankhwah =================
    Roz har teacher ki hazri: Hazir / Ghair Hazir / Chutti.
-   Principal aur Office hazri laga sakte hain.
+   Koi roz ka code nahi hai.
+   1) Teacher apne apne PIN se login kar ke apni hazri khud
+      lagata hai — sirf apni, doosre teacher ki nahi.
+   2) Principal ya Office bhi kisi teacher ki hazri laga sakta
+      hai — dono surat mein hazri waqt ke saath save ho jati hai.
+   3) PRINCIPAL KI LIST — aaj ki staff hazri waqt ke saath
+      Principal ke saamne aati hai; galat hazri wo kaat kar
+      Ghair Hazir ya Chutti kar sakta hai, tankhwah hisaab
+      khud theek ho jata hai. Kaati hui hazri par koi tala
+      nahi hai.
    Tankhwah ka hisaab SIRF Principal ko nazar aata hai —
    Office aur Teacher ke liye tankhwah wala hissa banta hi nahi.
    Teacher sirf apni hazri dekhta hai. Parent ko ye hissa
@@ -3411,7 +4406,19 @@ $("noticeForm").addEventListener("submit",function(e){
    Hisaab: Ek din ki tankhwah = Mahina tankhwah ÷ Mahinay ke kul din
            Katauti = Ghair hazir din × Ek din ki tankhwah
            Chutti par katauti nahi hoti.
-           Dene wali tankhwah = Mahina tankhwah − Katauti */
+           Dene wali tankhwah = Mahina tankhwah − Katauti
+   Kul din: Principal har mahinay ke kul din khud fix kar sakta
+   hai (maslan is mahine kul 26 din) — ek din ki tankhwah aur
+   hazir/ghair/chutti ka hisaab usi kul din se banta hai. Fix na
+   ho to calendar ke din (30/31) lagte hain.
+   Katauti badalna: Katauti pehle hisaab ke mutabiq khud banti
+   hai (teacher hazri lagaye to hisaab khud hota jata hai).
+   Principal chahe to katauti ki raqam haath se kam, zyada ya
+   poori maaf (0) kar sakta hai — maslan teacher sifarish kare
+   to katauti kam kar di. Asal hisaab wali katauti bhi nazar
+   aati hai taake pata chale kitni maaf hui. Dene wali tankhwah
+   badli hui katauti se khud theek ho jati hai. Ye dono kaam
+   sirf Principal kar sakta hai aur server par save hote hain. */
 function staffTeacherById(id){
   for(var i=0;i<DB.teachers.length;i++) if(DB.teachers[i].id===id) return DB.teachers[i];
   return null;
@@ -3431,6 +4438,53 @@ function monthLabel(key){
 function daysInMonthKey(key){
   var p=key.split("-");
   return new Date(+p[0], +p[1], 0).getDate();
+}
+function nowTimeHHMM(){
+  var d=new Date(), hh=String(d.getHours()), mm=String(d.getMinutes());
+  return (hh.length<2?"0"+hh:hh)+":"+(mm.length<2?"0"+mm:mm);
+}
+function staffTimeText(hhmm){
+  if(!hhmm) return "";
+  var p=String(hhmm).split(":"), h=+p[0], m=+p[1];
+  if(isNaN(h)||isNaN(m)) return "";
+  var waqt=h<12?"subah":(h<17?"dopahar":(h<20?"shaam":"raat"));
+  return waqt+" "+(h%12||12)+":"+(m<10?"0":"")+m;
+}
+function staffHazriTimeOn(teacherId, iso){
+  var day=(DB.staffHazriTime||{})[iso];
+  return day ? (day[teacherId] || null) : null;
+}
+/* Har teacher ka apna alag login PIN — ek hi app sab ke paas hai,
+   har teacher apna PIN daal kar sirf apna hissa kholta hai: sirf
+   apni class ke bachay, apni class ki hazri/test/result, aur
+   apni hazri. PIN Principal/Office ko Ustad list mein dikhta
+   hai, wo har teacher ko us ka PIN dete hain. */
+function teacherPin(t){
+  if(t && t.pin) return String(t.pin);
+  /* Purane server data mein PIN na ho to ghair-tartibi PIN banta hai;
+     Principal Ustad wale hisay se Badlo daba kar PIN badal sakta hai. */
+  return String(1000+((((t?t.id:0)*7919)+104729)%9000));
+}
+function newTeacherPin(){
+  var pin;
+  do{ pin=String(1000+Math.floor(Math.random()*9000)); }
+  while(DB.teachers.some(function(x){ return teacherPin(x)===pin; })
+     || Object.keys(ROLES).some(function(k){ return ROLES[k].pin===pin; }));
+  return pin;
+}
+function setStaffHazri(teacherId, iso, status){
+  if(!DB.staffAttendance[iso]) DB.staffAttendance[iso]={};
+  if(!DB.staffHazriTime) DB.staffHazriTime={};
+  if(!DB.staffHazriTime[iso]) DB.staffHazriTime[iso]={};
+  DB.staffAttendance[iso][teacherId]=status;
+  if(status==="hazir" && iso===todayISO()){
+    DB.staffHazriTime[iso][teacherId]=nowTimeHHMM();
+  }else{
+    delete DB.staffHazriTime[iso][teacherId];
+  }
+  /* Teacher khud lagaye ya Principal/Office lagaye — dono surat
+     mein hazri foran server par save ho jati hai. */
+  if(typeof saveToServerNow==="function") saveToServerNow();
 }
 function staffStatusOn(teacherId, iso){
   var day=DB.staffAttendance[iso];
@@ -3458,15 +4512,48 @@ function staffMonthCounts(teacherId, monthKey){
   });
   return c;
 }
+/* Principal ke fix kiye kul din, har mahinay ke alag:
+   DB.salaryMonthDays["2026-12"] = 26 */
+function salaryMonthDaysMap(){
+  if(!DB.salaryMonthDays || typeof DB.salaryMonthDays!=="object" || Array.isArray(DB.salaryMonthDays))
+    DB.salaryMonthDays={};
+  return DB.salaryMonthDays;
+}
+function kulDinForMonth(monthKey){
+  var fix=parseInt(salaryMonthDaysMap()[monthKey],10);
+  if(fix>=1 && fix<=31) return { din:fix, fix:true, calendarDin:daysInMonthKey(monthKey) };
+  return { din:daysInMonthKey(monthKey), fix:false, calendarDin:daysInMonthKey(monthKey) };
+}
+/* Principal ki haath se badli katauti, har teacher aur mahinay ki alag:
+   DB.katautiOverrides["2026-12"][teacherId] = raqam (0 = poori maaf) */
+function katautiOverridesMap(){
+  if(!DB.katautiOverrides || typeof DB.katautiOverrides!=="object" || Array.isArray(DB.katautiOverrides))
+    DB.katautiOverrides={};
+  return DB.katautiOverrides;
+}
+function katautiOverrideFor(teacherId, monthKey){
+  var mo=katautiOverridesMap()[monthKey];
+  if(!mo || typeof mo!=="object") return null;
+  if(mo[teacherId]===undefined || mo[teacherId]===null) return null;
+  var n=Number(mo[teacherId]);
+  return (isFinite(n) && n>=0) ? Math.round(n) : null;
+}
 function salaryCalc(t, monthKey){
   var salary=Number(t.salary||0);
-  var kulDin=daysInMonthKey(monthKey);
+  var kd=kulDinForMonth(monthKey);
+  var kulDin=kd.din;
   var c=staffMonthCounts(t.id, monthKey);
   var ekDin=kulDin>0 ? Math.round(salary/kulDin) : 0;
-  var katauti=ekDin*c.ghair;
+  /* Asal katauti hisaab se khud banti hai — hazri badle to ye bhi badal jati hai */
+  var asalKatauti=ekDin*c.ghair;
+  var badli=katautiOverrideFor(t.id, monthKey);
+  var katauti=(badli===null) ? asalKatauti : badli;
   var dena=Math.max(0, salary-katauti);
-  return { salary:salary, kulDin:kulDin, hazir:c.hazir, ghair:c.ghair,
-           chutti:c.chutti, lagi:c.lagi, ekDin:ekDin, katauti:katauti, dena:dena };
+  return { salary:salary, kulDin:kulDin, kulDinFix:kd.fix, calendarDin:kd.calendarDin,
+           hazir:c.hazir, ghair:c.ghair, chutti:c.chutti, lagi:c.lagi,
+           baqiDin:Math.max(0, kulDin-c.lagi),
+           ekDin:ekDin, asalKatauti:asalKatauti, katauti:katauti,
+           katautiBadli:(badli!==null), maaf:asalKatauti-katauti, dena:dena };
 }
 function paymentFor(teacherId, monthKey){
   for(var i=0;i<DB.salaryPayments.length;i++){
@@ -3481,8 +4568,11 @@ function paymentFor(teacherId, monthKey){
    Aaj demo mein 4 hazir, 1 ghair hazir, 1 chutti hai. */
 function seedStaff(){
   DB.staffAttendance={};
+  DB.staffHazriTime={};
   DB.salaryPayments=[];
   DB.nextPaymentId=1;
+  DB.salaryMonthDays={};
+  DB.katautiOverrides={};
   var today=new Date();
   var curKey=currentMonthKey();
   var prevKey=shiftMonthKey(curKey,-1);
@@ -3502,6 +4592,13 @@ function seedStaff(){
         record[t.id]=st;
       });
       DB.staffAttendance[iso]=record;
+      if(isToday){
+        var times={}, seedTimes=["07:52","07:58","08:04","08:11"];
+        DB.teachers.forEach(function(t, idx){
+          if(record[t.id]==="hazir") times[t.id]=seedTimes[idx%seedTimes.length];
+        });
+        DB.staffHazriTime[iso]=times;
+      }
     }
   });
   var payDay=Math.min(3, today.getDate());
@@ -3512,7 +4609,8 @@ function seedStaff(){
     DB.salaryPayments.push({
       id:DB.nextPaymentId++, teacherId:t.id, teacherName:t.name,
       month:prevKey, amount:calc.dena, katauti:calc.katauti,
-      ghair:calc.ghair, date:payISO
+      asalKatauti:calc.asalKatauti, katautiBadli:calc.katautiBadli,
+      kulDin:calc.kulDin, ghair:calc.ghair, date:payISO
     });
   });
 }
@@ -3523,6 +4621,22 @@ function staffChip(status){
   return '<span class="chip chip-blue">Hazri Baqi</span>';
 }
 function staffHomeHTML(){
+  var meStaff=currentTeacher();
+  if(meStaff){
+    var aaj=staffStatusOn(meStaff.id, todayISO());
+    var waqt=staffHazriTimeOn(meStaff.id, todayISO());
+    var subMe = aaj==="hazir"
+      ? "Aaj ki aap ki hazri lag gayi hai"+(waqt?" — "+staffTimeText(waqt):"")+" ✓"
+      : aaj==="ghair" ? "Aaj aap Ghair Hazir mark hain — hazir hain to dabao kar apni hazri lagao"
+      : aaj==="chutti" ? "Aaj aap Chutti par mark hain — hazir hain to dabao kar apni hazri lagao"
+      : "Aaj ki apni hazri abhi nahi lagi — dabao kar lagao, Principal/Office bhi laga sakta hai";
+    return '<button class="card staff-banner" data-go="staff">'
+      + '<span class="tile t-teal">'+ICONS.staff+'</span>'
+      + '<span class="row-main"><span class="row-name">Meri Hazri — Aaj</span>'
+      + '<span class="row-sub" style="display:block;">'+esc(subMe)+'</span></span>'
+      + staffChip(aaj)
+      + '</button>';
+  }
   var c=staffCountsOn(todayISO());
   var kul=DB.teachers.length;
   var sub=c.hazir+" teacher hazir • "+c.ghair+" ghair hazir • "+c.chutti+" chutti par"
@@ -3552,19 +4666,25 @@ function renderStaff(){
   if(state.role==="teacher"){ renderOwnHazri(box); return; }
   var isPrincipal=(state.role==="principal");
   $("staffSub").textContent=isPrincipal
-    ? "Roz teacher hazri lagao, aur neechay tankhwah ka poora hisaab dekho — tankhwah sirf aap ko nazar aati hai."
-    : "Roz har teacher ki hazri lagao — Hazir, Ghair Hazir ya Chutti.";
+    ? "Sab teacheron ki hazri ki list yahan hai — teacher khud lagaye ya aap lagayein, dono save ho jati hai. Galat hazri kaat bhi sakte ho. Tankhwah ka hisaab sirf aap ko nazar aata hai."
+    : "Roz har teacher ki hazri yahan lagao — Hazir, Ghair Hazir ya Chutti. Teacher apni hazri khud bhi laga sakta hai, dono surat mein save ho jati hai.";
   var iso=state.staffDate;
+  var isToday=(iso===todayISO());
   var c=staffCountsOn(iso);
-  var dateLabel=(iso===todayISO()) ? "Aaj — "+dateTextUrdu(iso) : dateTextUrdu(iso);
-  var html='<h3 class="section-head" style="margin-top:4px;">Roz Ki Teacher Hazri</h3>'
+  var dateLabel=isToday ? "Aaj — "+dateTextUrdu(iso) : dateTextUrdu(iso);
+  var html='<h3 class="section-head" style="margin-top:4px;">'
+    + (isPrincipal&&isToday ? "Principal Ki List — Aaj Ki Staff Hazri" : "Roz Ki Teacher Hazri")
+    + '</h3>'
     + '<label class="f-label" for="staffDate">Hazri ki tareekh</label>'
     + '<div class="staff-date-row">'
     + '<input class="f-input" id="staffDate" type="date" max="'+todayISO()+'" value="'+iso+'">'
     + '<button class="btn btn-blue" id="staffToday">Aaj</button>'
     + '</div>'
     + '<p class="screen-sub" style="margin-bottom:14px;">'+esc(dateLabel)
-    + ' — har teacher ke saamne Hazir, Ghair Hazir ya Chutti dabao.</p>'
+    + (isPrincipal&&isToday
+        ? ' — kon aaya aur kis waqt hazri lagi, sab yahan hai. Galat hazri ho to "Hazri Kaato" dabao, tankhwah hisaab khud theek ho jayega.'
+        : ' — har teacher ke saamne Hazir, Ghair Hazir ya Chutti dabao.')
+    + '</p>'
     + '<div class="stat-grid">'
     + '<div class="card stat-card"><span class="tile t-green">'+ICONS.check+'</span>'
     + '<div class="stat-num">'+c.hazir+'</div><div class="stat-label">Hazir Teacher</div></div>'
@@ -3578,17 +4698,31 @@ function renderStaff(){
     + '<div class="list">'
     + (DB.teachers.length ? DB.teachers.map(function(t){
         var st=staffStatusOn(t.id, iso);
+        var waqt=staffHazriTimeOn(t.id, iso);
+        var waqtLine=(st==="hazir")
+          ? (waqt ? '<br><span class="hazri-time">Hazri lagi: '+esc(staffTimeText(waqt))+'</span>'
+                  : '<br>Hazir hai — waqt record nahi hai')
+          : (isToday&&!st ? '<br>Abhi hazri nahi lagi' : '');
         return '<div class="card row-card">'
           + '<span class="avatar" style="background:'+t.color+'">'
           + esc(initials(t.name.replace(/^(Sir|Miss)\s+/,"")))+'</span>'
           + '<span class="row-main"><span class="row-name">'+esc(t.name)+'</span>'
-          + '<span class="row-sub" style="display:block;">'+esc(t.subject)+' • '+esc(t.cls)+'</span></span>'
+          + '<span class="row-sub" style="display:block;">'+esc(t.subject)+' • '+esc(t.cls)
+          + '<br>Teacher PIN: '+esc(teacherPin(t))+' — apna portal isi PIN se kholta hai'
+          + waqtLine+'</span></span>'
           + staffChip(st)
           + '<span class="staff-btns">'
           + '<button class="hz staff-hz'+(st==="hazir"?" on-hazir":"")+'" data-staff-hz="'+t.id+':hazir">✓ Hazir</button>'
           + '<button class="hz staff-hz'+(st==="ghair"?" on-ghair":"")+'" data-staff-hz="'+t.id+':ghair">✕ Ghair Hazir</button>'
           + '<button class="hz staff-hz'+(st==="chutti"?" on-chutti":"")+'" data-staff-hz="'+t.id+':chutti">Chutti</button>'
-          + '</span></div>';
+          + '</span>'
+          + ((isPrincipal&&isToday&&st==="hazir")
+              ? '<span class="kaato-btns">'
+                + '<button class="btn btn-red" data-kaato="'+t.id+':ghair">✕ Hazri Kaato — Ghair Hazir Karo</button>'
+                + '<button class="btn btn-ghost" data-kaato="'+t.id+':chutti">Hazri Kaat Kar Chutti Karo</button>'
+                + '</span>'
+              : '')
+          + '</div>';
       }).join("")
       : '<div class="card empty">Abhi koi teacher nahi hai.</div>')
     + '</div>'
@@ -3607,6 +4741,7 @@ function renderStaff(){
 
 function salarySectionHTML(){
   var monthKey=state.staffMonth;
+  var kd=kulDinForMonth(monthKey);
   var kulDena=0, kulKatauti=0, baqiDeni=0;
   var cards=DB.teachers.map(function(t){
     var calc=salaryCalc(t, monthKey);
@@ -3630,13 +4765,42 @@ function salarySectionHTML(){
       + (calc.salary>0 ? calc.salary : "")+'" placeholder="Masalan: 40000" autocomplete="off">'
       + '<button class="btn btn-blue" data-sal-save="'+t.id+'">'+ICONS.edit+'Tankhwah Badlo</button>'
       + '</div>'
-      + '<div class="detail-line"><span>Mahinay ke kul din</span><span>'+calc.kulDin+' din</span></div>'
-      + '<div class="detail-line"><span>Hazir din</span><span>'+calc.hazir+' din</span></div>'
+      + '<div class="detail-line"><span>Mahinay ke kul din'
+      + (calc.kulDinFix ? ' (Principal ne fix kiye)' : ' (calendar ke mutabiq)')+'</span>'
+      + '<span>'+calc.kulDin+' din</span></div>'
+      + '<div class="detail-line"><span>Hazir din</span><span>'+calc.hazir+' / '+calc.kulDin+' din</span></div>'
       + '<div class="detail-line"><span>Ghair hazir din</span><span>'+calc.ghair+' din</span></div>'
       + '<div class="detail-line"><span>Chutti din (katauti nahi)</span><span>'+calc.chutti+' din</span></div>'
-      + '<div class="detail-line"><span>Ek din ki tankhwah</span><span>'+rs(calc.ekDin)+'</span></div>'
-      + '<div class="detail-line"><span>Katauti ('+calc.ghair+' × '+rs(calc.ekDin)+')</span>'
-      + '<span class="katauti-num">− '+rs(calc.katauti)+'</span></div>'
+      + (calc.baqiDin>0
+          ? '<div class="detail-line"><span>Baqi din (hazri abhi nahi lagi)</span><span>'+calc.baqiDin+' din</span></div>'
+          : '')
+      + '<div class="detail-line"><span>Ek din ki tankhwah ('+rs(calc.salary)+' ÷ '+calc.kulDin+' din)</span>'
+      + '<span>'+rs(calc.ekDin)+'</span></div>'
+      + '<div class="detail-line"><span>Asal katauti hisaab se ('+calc.ghair+' ghair hazir × '+rs(calc.ekDin)+')</span>'
+      + '<span class="katauti-num">− '+rs(calc.asalKatauti)+'</span></div>'
+      + (calc.katautiBadli
+          ? '<div class="detail-line"><span>Katauti Principal ne badli</span>'
+            + '<span class="katauti-num">− '+rs(calc.katauti)+'</span></div>'
+            + (calc.maaf>0
+                ? '<div class="detail-line"><span>Maaf hui katauti</span>'
+                  + '<span class="maaf-num">'+rs(calc.maaf)+' maaf ✓</span></div>'
+                : calc.maaf<0
+                ? '<div class="detail-line"><span>Zyada katauti (hisaab se zyada)</span>'
+                  + '<span class="katauti-num">'+rs(-calc.maaf)+' zyada</span></div>'
+                : '')
+          : '')
+      + '<label class="f-label" for="katIn'+t.id+'">Katauti haath se badlo (Rs) — kam, zyada, ya 0 likh kar poori maaf</label>'
+      + '<div class="salary-edit">'
+      + '<input class="f-input" id="katIn'+t.id+'" inputmode="numeric" value="'+calc.katauti
+      + '" placeholder="Masalan: 1000" autocomplete="off">'
+      + '<button class="btn btn-blue" data-katauti-save="'+t.id+'">'+ICONS.edit+'Katauti Badlo</button>'
+      + '<button class="btn btn-green" data-katauti-maaf="'+t.id+'">Poori Maaf Karo (0)</button>'
+      + (calc.katautiBadli
+          ? '<button class="btn btn-ghost" data-katauti-wapis="'+t.id+'">Hisaab Par Wapis</button>'
+          : '')
+      + '</div>'
+      + '<p class="katauti-note">Katauti pehle hisaab ke mutabiq <b>khud banti hai</b> — teacher hazri lagaye to hisaab khud hota jata hai. '
+      + 'Teacher sifarish kare to yahan raqam kam likh kar <b>Katauti Badlo</b> dabao, dene wali tankhwah khud theek ho jayegi.</p>'
       + '<div class="pay-box"><span>Dene wali tankhwah</span><strong>'+rs(calc.dena)+'</strong></div>'
       + (pay
           ? '<div class="paid-box">De Di ✓ — '+esc(dateTextUrdu(pay.date))+' ko '
@@ -3656,13 +4820,31 @@ function salarySectionHTML(){
   return '<h3 class="section-head">Tankhwah Ka Hisaab (Sirf Principal)</h3>'
     + '<div class="card how-card">'
     + '<div class="how-title">Hisaab kaise banta hai?</div>'
-    + '<div class="how-step"><span class="how-num">1</span><span>Ek din ki tankhwah = <b>Mahina tankhwah ÷ Mahinay ke kul din</b></span></div>'
-    + '<div class="how-step"><span class="how-num">2</span><span>Katauti = <b>Ghair hazir din × Ek din ki tankhwah</b> — chutti par katauti nahi hoti</span></div>'
-    + '<div class="how-step"><span class="how-num">3</span><span>Dene wali tankhwah = <b>Mahina tankhwah − Katauti</b></span></div>'
+    + '<div class="how-step"><span class="how-num">1</span><span>Mahinay ke kul din <b>Principal fix kar sakta hai</b> (maslan kul 26 din) — fix na ho to calendar ke din lagte hain</span></div>'
+    + '<div class="how-step"><span class="how-num">2</span><span>Ek din ki tankhwah = <b>Mahina tankhwah ÷ Kul din</b></span></div>'
+    + '<div class="how-step"><span class="how-num">3</span><span>Katauti hisaab se khud banti hai = <b>Ghair hazir din × Ek din ki tankhwah</b> — chutti par katauti nahi hoti. Principal chahe to katauti haath se kam, zyada ya poori maaf (0) kar sakta hai</span></div>'
+    + '<div class="how-step"><span class="how-num">4</span><span>Dene wali tankhwah = <b>Mahina tankhwah − Katauti</b></span></div>'
     + '</div>'
     + '<label class="f-label" for="salaryMonth">Konsay mahinay ka hisaab?</label>'
     + '<select class="f-input" id="salaryMonth" style="margin-bottom:16px;">'
     + monthOptionsHTML(monthKey)+'</select>'
+    + '<div class="card kul-din-card">'
+    + '<label class="f-label" for="kulDinIn" style="margin-top:0;">'
+    + esc(monthLabel(monthKey))+' ke kul din fix karo — is mahine school kul kitne din chala?</label>'
+    + '<div class="salary-edit">'
+    + '<input class="f-input" id="kulDinIn" inputmode="numeric" value="'+kd.din
+    + '" placeholder="Masalan: 26" autocomplete="off">'
+    + '<button class="btn btn-blue" id="kulDinSave">'+ICONS.edit+'Kul Din Fix Karo</button>'
+    + (kd.fix
+        ? '<button class="btn btn-ghost" id="kulDinWapis">Calendar Par Wapis ('+kd.calendarDin+' din)</button>'
+        : '')
+    + '</div>'
+    + '<p class="katauti-note" style="margin-bottom:0;">'
+    + (kd.fix
+        ? 'Is mahinay ke kul din <b>'+kd.din+' din fix</b> hain (calendar mein '+kd.calendarDin+' din hain). '
+        : 'Abhi calendar ke <b>'+kd.calendarDin+' din</b> lag rahe hain. ')
+    + 'Kul din fix karte hi har teacher ki ek din ki tankhwah, katauti aur hazir/ghair/chutti ka hisaab usi kul din se ban jayega.</p>'
+    + '</div>'
     + '<div class="stat-grid salary-stats">'
     + '<div class="card stat-card"><span class="tile t-teal">'+ICONS.wallet+'</span>'
     + '<div class="stat-num">'+rs(kulDena)+'</div><div class="stat-label">Kul Dene Wali Tankhwah</div></div>'
@@ -3685,7 +4867,14 @@ function salarySectionHTML(){
           + '<span class="row-main"><span class="row-name">'+esc(pay.teacherName)+'</span>'
           + '<span class="row-sub" style="display:block;">'+esc(monthLabel(pay.month))
           + ' ki tankhwah • Di gayi: '+esc(dateTextUrdu(pay.date))
-          + (pay.katauti ? ' • Katauti: '+rs(pay.katauti)+' ('+pay.ghair+' ghair hazir din)' : ' • Katauti nahi')
+          + (pay.katautiBadli
+              ? ' • Katauti Principal ne badli: '+rs(pay.katauti)
+                + ' (asal hisaab: '+rs(pay.asalKatauti||0)
+                + ((pay.asalKatauti||0)>pay.katauti
+                    ? ', maaf: '+rs((pay.asalKatauti||0)-pay.katauti) : '')
+                + ')'
+              : pay.katauti ? ' • Katauti: '+rs(pay.katauti)+' ('+pay.ghair+' ghair hazir din)' : ' • Katauti nahi')
+          + (pay.kulDin ? ' • Kul din: '+pay.kulDin : '')
           + '</span></span>'
           + '<span class="chip chip-green">De Di ✓ '+rs(pay.amount)+'</span>'
           + '</div>';
@@ -3696,76 +4885,85 @@ function salarySectionHTML(){
 }
 
 function renderOwnHazri(box){
-  $("staffSub").textContent="Apna naam chuno aur apni hazri dekho.";
-  if(!staffTeacherById(state.staffTeacherId) && DB.teachers.length){
-    state.staffTeacherId=DB.teachers[0].id;
+  var me=currentTeacher();
+  $("staffSub").textContent = me
+    ? me.name+" — ye sirf aap ki apni hazri hai. Apni hazri khud lagao; Principal/Office lagaye tab bhi save ho jati hai."
+    : "Apni hazri";
+  if(!me){
+    box.innerHTML='<div class="card empty">Teacher nahi mila. Chaabi band kar ke apne PIN se dobara login karo.</div>';
+    return;
   }
-  var me=staffTeacherById(state.staffTeacherId);
   var monthKey=state.staffMonth;
-  var options=DB.teachers.map(function(t){
-    return '<option value="'+t.id+'"'+(me&&t.id===me.id?" selected":"")+'>'
-      + esc(t.name)+' — '+esc(t.subject)+'</option>';
-  }).join("");
-  var html='<label class="f-label" for="ownTeacher">Mera naam</label>'
-    + '<select class="f-input" id="ownTeacher" style="margin-bottom:14px;">'+options+'</select>'
-    + '<label class="f-label" for="ownMonth">Konsa mahina?</label>'
+  var c=staffMonthCounts(me.id, monthKey);
+  var kdOwn=kulDinForMonth(monthKey);
+  var aaj=staffStatusOn(me.id, todayISO());
+  var html='<label class="f-label" for="ownMonth">Konsa mahina?</label>'
     + '<select class="f-input" id="ownMonth" style="margin-bottom:18px;">'
-    + monthOptionsHTML(monthKey)+'</select>';
-  if(me){
-    var c=staffMonthCounts(me.id, monthKey);
-    var aaj=staffStatusOn(me.id, todayISO());
-    html+='<div class="card" style="margin-bottom:16px;">'
-      + '<div class="salary-head">'
-      + '<span class="avatar" style="background:'+me.color+'">'
-      + esc(initials(me.name.replace(/^(Sir|Miss)\s+/,"")))+'</span>'
-      + '<span class="row-main"><span class="row-name" style="font-size:23px;">'+esc(me.name)+'</span>'
-      + '<span class="row-sub" style="display:block;">'+esc(me.subject)+' • '+esc(me.cls)+'</span></span>'
-      + staffChip(aaj)
-      + '</div>'
-      + '<p class="notice-body" style="margin-top:12px;">Aaj ki meri hazri: <b>'
-      + (aaj==="hazir" ? "Hazir ✓" : aaj==="ghair" ? "Ghair Hazir ✕"
-         : aaj==="chutti" ? "Chutti" : "Abhi hazri nahi lagi")
-      + '</b> — '+esc(dateTextUrdu(todayISO()))+'</p>'
-      + '<div class="result-summary">'
-      + '<div class="rs-box"><div class="rs-num" style="color:#7bf0a8;">'+c.hazir+'</div>'
-      + '<div class="rs-label">Hazir din</div></div>'
-      + '<div class="rs-box"><div class="rs-num" style="color:#ffb4ab;">'+c.ghair+'</div>'
-      + '<div class="rs-label">Ghair hazir din</div></div>'
-      + '<div class="rs-box"><div class="rs-num" style="color:#ffd88a;">'+c.chutti+'</div>'
-      + '<div class="rs-label">Chutti din</div></div>'
-      + '</div>'
-      + '<p class="notice-body" style="margin-top:14px;">'+esc(monthLabel(monthKey))
-      + ' mein kul '+c.lagi+' din ki hazri lagi hai.</p>'
-      + '</div>'
-      + '<h3 class="section-head">'+esc(monthLabel(monthKey))+' Ki Meri Hazri</h3>';
-    var days=Object.keys(DB.staffAttendance)
-      .filter(function(iso){
-        return monthKeyOfISO(iso)===monthKey && DB.staffAttendance[iso][me.id];
-      })
-      .sort().reverse();
-    html+='<div class="list">'
-      + (days.length ? days.map(function(iso){
-          return '<div class="card row-card staff-att-row">'
-            + '<span class="row-main"><span class="row-name" style="font-size:17.5px;">'
-            + esc(dateTextUrdu(iso))+'</span></span>'
-            + staffChip(DB.staffAttendance[iso][me.id])
-            + '</div>';
-        }).join("")
-        : '<div class="card empty">Is mahinay ki abhi koi hazri nahi lagi.</div>')
-      + '</div>'
-      + '<div class="card how-card" style="margin-top:20px;">'
-      + '<p class="notice-body">Ye sirf aap ki apni hazri hai. '
-      + 'Tankhwah ka hisaab sirf Principal ke paas hota hai.</p></div>';
-  } else {
-    html+='<div class="card empty">Abhi koi teacher nahi hai.</div>';
-  }
+    + monthOptionsHTML(monthKey)+'</select>'
+    + '<div class="card" style="margin-bottom:16px;">'
+    + '<div class="salary-head">'
+    + '<span class="avatar" style="background:'+me.color+'">'
+    + esc(initials(me.name.replace(/^(Sir|Miss)\s+/,"")))+'</span>'
+    + '<span class="row-main"><span class="row-name" style="font-size:23px;">'+esc(me.name)+'</span>'
+    + '<span class="row-sub" style="display:block;">'+esc(me.subject)+' • '+esc(me.cls)+'</span></span>'
+    + staffChip(aaj)
+    + '</div>'
+    + '<p class="notice-body" style="margin-top:12px;">Aaj ki meri hazri: <b>'
+    + (aaj==="hazir" ? "Hazir ✓" : aaj==="ghair" ? "Ghair Hazir ✕"
+       : aaj==="chutti" ? "Chutti" : "Abhi hazri nahi lagi")
+    + '</b> — '+esc(dateTextUrdu(todayISO()))
+    + (aaj==="hazir"&&staffHazriTimeOn(me.id,todayISO())
+        ? '<br><span class="hazri-time">Hazri lagi: '
+          + esc(staffTimeText(staffHazriTimeOn(me.id,todayISO())))+'</span>' : '')
+    + '</p>'
+    + (aaj==="hazir"
+        ? '<div class="paid-box">Aaj ki hazri lag gayi hai ✓ Dobara lagane ki zaroorat nahi.</div>'
+        : '<button class="btn btn-green btn-block" id="ownHazriBtn" style="margin-top:16px;">'
+          + ICONS.check+'Meri Hazri Lagao</button>'
+          + '<p class="notice-body" style="margin-top:12px;">Button dabate hi aaj ki hazri waqt ke saath save ho jayegi. '
+          + 'Principal/Office bhi aap ki hazri laga sakta hai — dono surat mein save ho jati hai.</p>')
+    + '<div class="result-summary">'
+    + '<div class="rs-box"><div class="rs-num" style="color:#7bf0a8;">'+c.hazir+'</div>'
+    + '<div class="rs-label">Hazir din</div></div>'
+    + '<div class="rs-box"><div class="rs-num" style="color:#ffb4ab;">'+c.ghair+'</div>'
+    + '<div class="rs-label">Ghair hazir din</div></div>'
+    + '<div class="rs-box"><div class="rs-num" style="color:#ffd88a;">'+c.chutti+'</div>'
+    + '<div class="rs-label">Chutti din</div></div>'
+    + '</div>'
+    + '<p class="notice-body" style="margin-top:14px;">'+esc(monthLabel(monthKey))
+    + ' ke kul din <b>'+kdOwn.din+' din</b> hain'
+    + (kdOwn.fix ? ' (Principal ne fix kiye hain)' : '')
+    + ' — aap '+c.hazir+' / '+kdOwn.din+' din hazir hain, kul '+c.lagi+' din ki hazri lagi hai.</p>'
+    + '</div>'
+    + '<h3 class="section-head">'+esc(monthLabel(monthKey))+' Ki Meri Hazri</h3>';
+  var days=Object.keys(DB.staffAttendance)
+    .filter(function(iso){
+      return monthKeyOfISO(iso)===monthKey && DB.staffAttendance[iso][me.id];
+    })
+    .sort().reverse();
+  html+='<div class="list">'
+    + (days.length ? days.map(function(iso){
+        return '<div class="card row-card staff-att-row">'
+          + '<span class="row-main"><span class="row-name" style="font-size:17.5px;">'
+          + esc(dateTextUrdu(iso))+'</span></span>'
+          + staffChip(DB.staffAttendance[iso][me.id])
+          + '</div>';
+      }).join("")
+      : '<div class="card empty">Is mahinay ki abhi koi hazri nahi lagi.</div>')
+    + '</div>'
+    + '<div class="card how-card" style="margin-top:20px;">'
+    + '<p class="notice-body">Ye sirf aap ki apni hazri hai. '
+    + 'Tankhwah ka hisaab sirf Principal ke paas hota hai.</p></div>';
   box.innerHTML=html;
-  var nameSel=$("ownTeacher"), monthSel=$("ownMonth");
-  if(nameSel) nameSel.addEventListener("change",function(){
-    state.staffTeacherId=Number(nameSel.value); renderStaff();
-  });
+  var monthSel=$("ownMonth");
   if(monthSel) monthSel.addEventListener("change",function(){
     state.staffMonth=monthSel.value; renderStaff();
+  });
+  var hazriBtn=$("ownHazriBtn");
+  if(hazriBtn) hazriBtn.addEventListener("click",function(){
+    setStaffHazri(me.id, todayISO(), "hazir");
+    renderStaff();
+    toast("Hazri lag gayi ✓ — "+me.name+", "+staffTimeText(staffHazriTimeOn(me.id,todayISO())));
   });
 }
 
@@ -3790,9 +4988,21 @@ function bindStaffEvents(box){
       var parts=btn.getAttribute("data-staff-hz").split(":");
       var t=staffTeacherById(Number(parts[0]));
       if(!t) return;
-      if(!DB.staffAttendance[state.staffDate]) DB.staffAttendance[state.staffDate]={};
-      DB.staffAttendance[state.staffDate][t.id]=parts[1];
+      setStaffHazri(t.id, state.staffDate, parts[1]);
       renderStaff();
+    });
+  });
+  Array.prototype.forEach.call(box.querySelectorAll("[data-kaato]"),function(btn){
+    btn.addEventListener("click",function(){
+      if(state.role!=="principal") return;
+      var parts=btn.getAttribute("data-kaato").split(":");
+      var t=staffTeacherById(Number(parts[0]));
+      if(!t) return;
+      setStaffHazri(t.id, todayISO(), parts[1]);
+      renderStaff();
+      toast(parts[1]==="ghair"
+        ? t.name+" ki hazri kaat di — ab Ghair Hazir hai, tankhwah mein ek din ki katauti ho jayegi."
+        : t.name+" ki hazri kaat kar Chutti kar di — tankhwah katauti nahi hogi.");
     });
   });
   var saveBtn=$("staffSave");
@@ -3807,8 +5017,93 @@ function bindStaffEvents(box){
   if(monthSel) monthSel.addEventListener("change",function(){
     state.staffMonth=monthSel.value; renderStaff();
   });
+  /* Mahinay ke kul din fix karna — sirf Principal */
+  var kulDinSave=$("kulDinSave");
+  if(kulDinSave) kulDinSave.addEventListener("click",function(){
+    if(state.role!=="principal") return;
+    var input=$("kulDinIn");
+    var val=parseInt(String(input.value).replace(/[^0-9]/g,""),10);
+    if(!val || val<1 || val>31){
+      toast("Kul din 1 se 31 ke darmiyan likho — masalan 26",true);
+      input.focus();
+      return;
+    }
+    salaryMonthDaysMap()[state.staffMonth]=val;
+    renderStaff();
+    toast(monthLabel(state.staffMonth)+" ke kul din "+val+" fix ho gaye ✓ — ek din ki tankhwah aur katauti ka hisaab ab "+val+" din se bane ga");
+  });
+  var kulDinWapis=$("kulDinWapis");
+  if(kulDinWapis) kulDinWapis.addEventListener("click",function(){
+    if(state.role!=="principal") return;
+    delete salaryMonthDaysMap()[state.staffMonth];
+    renderStaff();
+    toast(monthLabel(state.staffMonth)+" ke kul din calendar par wapis ho gaye — ab "
+      + daysInMonthKey(state.staffMonth)+" din se hisaab bane ga");
+  });
+  /* Katauti haath se badalna / maaf karna / hisaab par wapis — sirf Principal */
+  function setKatautiOverride(t, val){
+    var map=katautiOverridesMap();
+    if(!map[state.staffMonth] || typeof map[state.staffMonth]!=="object")
+      map[state.staffMonth]={};
+    map[state.staffMonth][t.id]=val;
+  }
+  Array.prototype.forEach.call(box.querySelectorAll("[data-katauti-save]"),function(btn){
+    btn.addEventListener("click",function(){
+      if(state.role!=="principal") return;
+      var t=staffTeacherById(Number(btn.getAttribute("data-katauti-save")));
+      if(!t) return;
+      var input=$("katIn"+t.id);
+      var raw=String(input.value).trim();
+      if(raw==="" || !/^[0-9, ]+$/.test(raw)){
+        toast(t.name+" ki katauti ki raqam likho — masalan 1000, poori maaf ke liye 0",true);
+        input.focus();
+        return;
+      }
+      var val=parseInt(raw.replace(/[^0-9]/g,""),10);
+      var calc=salaryCalc(t, state.staffMonth);
+      if(calc.salary>0 && val>calc.salary){
+        toast("Katauti mahina tankhwah ("+rs(calc.salary)+") se zyada nahi ho sakti",true);
+        input.focus();
+        return;
+      }
+      setKatautiOverride(t, val);
+      var nayi=salaryCalc(t, state.staffMonth);
+      renderStaff();
+      toast(val===0
+        ? t.name+" ki katauti poori maaf ho gayi ✓ — asal hisaab "+rs(nayi.asalKatauti)
+          +" tha, dene wali tankhwah "+rs(nayi.dena)+" ho gayi"
+        : t.name+" ki katauti "+rs(val)+" ho gayi ✓ — asal hisaab "+rs(nayi.asalKatauti)
+          +" tha, dene wali tankhwah "+rs(nayi.dena)+" ho gayi");
+    });
+  });
+  Array.prototype.forEach.call(box.querySelectorAll("[data-katauti-maaf]"),function(btn){
+    btn.addEventListener("click",function(){
+      if(state.role!=="principal") return;
+      var t=staffTeacherById(Number(btn.getAttribute("data-katauti-maaf")));
+      if(!t) return;
+      setKatautiOverride(t, 0);
+      var nayi=salaryCalc(t, state.staffMonth);
+      renderStaff();
+      toast(t.name+" ki katauti poori maaf ho gayi ✓ — asal hisaab "+rs(nayi.asalKatauti)
+        +" tha, dene wali tankhwah "+rs(nayi.dena)+" ho gayi");
+    });
+  });
+  Array.prototype.forEach.call(box.querySelectorAll("[data-katauti-wapis]"),function(btn){
+    btn.addEventListener("click",function(){
+      if(state.role!=="principal") return;
+      var t=staffTeacherById(Number(btn.getAttribute("data-katauti-wapis")));
+      if(!t) return;
+      var map=katautiOverridesMap();
+      if(map[state.staffMonth]) delete map[state.staffMonth][t.id];
+      var nayi=salaryCalc(t, state.staffMonth);
+      renderStaff();
+      toast(t.name+" ki katauti hisaab par wapis ho gayi — katauti "+rs(nayi.katauti)
+        +", dene wali tankhwah "+rs(nayi.dena));
+    });
+  });
   Array.prototype.forEach.call(box.querySelectorAll("[data-sal-save]"),function(btn){
     btn.addEventListener("click",function(){
+      if(state.role!=="principal") return;
       var t=staffTeacherById(Number(btn.getAttribute("data-sal-save")));
       if(!t) return;
       var input=$("salIn"+t.id);
@@ -3853,9 +5148,23 @@ function openPayModal(teacherId){
     + '<p class="notice-body">'+esc(monthLabel(monthKey))+' ka hisaab ye hai. '
     + '"De Di" dabao ge to aaj ki tareekh ke saath record save ho jayega.</p>'
     + '<div class="detail-line"><span>Mahina tankhwah</span><span>'+rs(calc.salary)+'</span></div>'
+    + '<div class="detail-line"><span>Mahinay ke kul din'
+    + (calc.kulDinFix ? ' (fix kiye)' : '')+'</span><span>'+calc.kulDin+' din</span></div>'
     + '<div class="detail-line"><span>Hazir / Ghair hazir / Chutti</span><span>'
     + calc.hazir+' / '+calc.ghair+' / '+calc.chutti+' din</span></div>'
-    + '<div class="detail-line"><span>Katauti</span><span class="katauti-num">− '+rs(calc.katauti)+'</span></div>'
+    + '<div class="detail-line"><span>Asal katauti hisaab se</span>'
+    + '<span class="katauti-num">− '+rs(calc.asalKatauti)+'</span></div>'
+    + (calc.katautiBadli
+        ? '<div class="detail-line"><span>Katauti Principal ne badli</span>'
+          + '<span class="katauti-num">− '+rs(calc.katauti)+'</span></div>'
+          + (calc.maaf>0
+              ? '<div class="detail-line"><span>Maaf hui katauti</span>'
+                + '<span class="maaf-num">'+rs(calc.maaf)+' maaf ✓</span></div>'
+              : calc.maaf<0
+              ? '<div class="detail-line"><span>Zyada katauti</span>'
+                + '<span class="katauti-num">'+rs(-calc.maaf)+' zyada</span></div>'
+              : '')
+        : '')
     + '<div class="pay-box"><span>Dene wali tankhwah</span><strong>'+rs(calc.dena)+'</strong></div>'
     + '<div class="modal-btns">'
     + '<button class="btn btn-green" id="payYes">'+ICONS.check+'De Di — '+rs(calc.dena)+'</button>'
@@ -3867,7 +5176,8 @@ function openPayModal(teacherId){
     DB.salaryPayments.push({
       id:DB.nextPaymentId++, teacherId:t.id, teacherName:t.name,
       month:monthKey, amount:calc.dena, katauti:calc.katauti,
-      ghair:calc.ghair, date:todayISO()
+      asalKatauti:calc.asalKatauti, katautiBadli:calc.katautiBadli,
+      kulDin:calc.kulDin, ghair:calc.ghair, date:todayISO()
     });
     closeModal();
     renderStaff();
@@ -3912,18 +5222,23 @@ function renderTeachers(){
   $("teachersSub").textContent="Kul "+DB.teachers.length+" ustad hain. "
     + (manage
         ? "Naya teacher neechay se add karo, puranay teacher ka naam, mazmoon, class incharge ya mobile Badlo button se badlo, aur Hatao button se teacher hata bhi sakte ho — sab khud, kisi ko kehna nahi parega."
-        : "School ke saare ustad aur un ke mazmoon.");
+        : state.role==="teacher" ? "Ye aap ka apna hissa hai."
+    : "School ke saare ustad aur un ke mazmoon.");
   $("teacherAddWrap").classList.toggle("hidden",!manage);
   if(manage){
     $("tchClass").innerHTML=classInchargeOptions($("tchClass").value || "Koi class nahi");
     $("subjectList").innerHTML=SUBJECTS.map(function(x){ return '<option value="'+x+'">'; }).join("");
   }
-  $("teacherList").innerHTML=DB.teachers.length ? DB.teachers.map(function(t,ti){
+  var listedTeachers = state.role==="teacher" && currentTeacher() ? [currentTeacher()] : DB.teachers;
+  $("teacherList").innerHTML=listedTeachers.length ? listedTeachers.map(function(t){
+    var ti=DB.teachers.indexOf(t);
     return '<div class="card row-card">'
       + '<span class="avatar" style="background:'+t.color+'">'+esc(initials(t.name.replace(/^(Sir|Miss)\s+/,"")))+'</span>'
       + '<span class="row-main"><span class="row-name">'+esc(t.name)+'</span>'
       + '<span class="row-sub" style="display:block;">'+esc(t.subject)+' • '+esc(t.cls)+'<br>'
-      + esc(ttTeacherNowText(ti))+'<br>'+esc(t.mobile)+'</span></span>'
+      + esc(ttTeacherNowText(ti))+'<br>'+esc(t.mobile)
+      + (manage ? '<br>Teacher PIN: '+esc(teacherPin(t))+' — ye PIN sirf is teacher ko batao' : '')
+      + '</span></span>'
       + '<a class="chip chip-blue" style="text-decoration:none;padding:12px 16px;" href="tel:'+esc(String(t.mobile).replace(/\s/g,""))+'">📞 Call</a>'
       + '<span class="fee-actions">'
       + '<button class="btn btn-blue wide" data-tt-teacher="'+ti+'">'
@@ -3949,17 +5264,18 @@ $("teacherForm").addEventListener("submit",function(e){
   var name=$("tchName").value.trim(), subject=$("tchSubject").value.trim();
   if(!name){ toast("Pehle teacher ka naam likho",true); $("tchName").focus(); return; }
   if(!subject){ toast("Mazmoon likho — masalan Math",true); $("tchSubject").focus(); return; }
+  var newId=DB.nextTeacherId++;
   var t={
-    id:DB.nextTeacherId++, name:name, subject:subject,
+    id:newId, name:name, subject:subject,
     cls:$("tchClass").value || "Koi class nahi",
     mobile:$("tchMobile").value.trim() || "—",
-    color:AVATAR_COLORS[DB.nextTeacherId % AVATAR_COLORS.length],
-    salary:0
+    color:AVATAR_COLORS[newId % AVATAR_COLORS.length],
+    salary:0, pin:newTeacherPin()
   };
   DB.teachers.push(t);
   this.reset();
   renderTeachers();
-  toast("Naya teacher add ho gaya ✓ — "+t.name+" ("+t.subject+"). Principal Time Table se usay class de sakta hai.");
+  toast("Naya teacher add ho gaya ✓ — "+t.name+" ("+t.subject+"). Us ka Teacher PIN "+t.pin+" hai, sirf usay batao. Principal Time Table se usay class de sakta hai.");
 });
 function openTeacherEdit(id){
   var t=teacherById(id); if(!t || !canManageTeachers()) return;
@@ -3973,6 +5289,8 @@ function openTeacherEdit(id){
     + '<select class="f-input" id="etClass">'+classInchargeOptions(t.cls)+'</select>'
     + '<label class="f-label" for="etMobile">Mobile number</label>'
     + '<input class="f-input" id="etMobile" inputmode="tel" value="'+esc(t.mobile)+'" autocomplete="off">'
+    + '<label class="f-label" for="etPin">Teacher PIN (4 digit) — teacher isi PIN se apna portal kholta hai, sirf apni class dekhta hai</label>'
+    + '<input class="f-input" id="etPin" inputmode="numeric" maxlength="4" value="'+esc(teacherPin(t))+'" autocomplete="off">'
     + '<div class="modal-btns">'
     + '<button class="btn btn-green" id="etSave">'+ICONS.check+'Teacher Save Karo</button>'
     + '<button class="btn btn-ghost" id="etCancel">Band Karo</button>'
@@ -3983,9 +5301,21 @@ function openTeacherEdit(id){
     var name=$("etName").value.trim(), subject=$("etSubject").value.trim();
     if(!name){ toast("Teacher ka naam likho",true); $("etName").focus(); return; }
     if(!subject){ toast("Mazmoon likho — masalan Math",true); $("etSubject").focus(); return; }
+    var newPin=String($("etPin").value||"").replace(/[^0-9]/g,"");
+    if(newPin.length!==4){
+      toast("Teacher PIN 4 digit ka likho — masalan 1007",true);
+      $("etPin").focus(); return;
+    }
+    var pinTaken=DB.teachers.some(function(x){ return x.id!==t.id && teacherPin(x)===newPin; })
+      || Object.keys(ROLES).some(function(k){ return ROLES[k].pin===newPin; });
+    if(pinTaken){
+      toast("Ye PIN pehle hi kisi aur ka hai — alag PIN likho",true);
+      $("etPin").focus(); return;
+    }
     t.name=name; t.subject=subject;
     t.cls=$("etClass").value;
     t.mobile=$("etMobile").value.trim() || "—";
+    t.pin=newPin;
     closeModal();
     renderTeachers();
     toast("Teacher badal gaya ✓ — "+t.name+" ("+t.subject+", "+t.cls+")");
@@ -4015,6 +5345,7 @@ function openTeacherDelete(id){
     }
     DB.teachers=DB.teachers.filter(function(x){ return x.id!==t.id; });
     Object.keys(DB.staffAttendance).forEach(function(iso){ delete DB.staffAttendance[iso][t.id]; });
+    Object.keys(DB.staffHazriTime||{}).forEach(function(iso){ delete DB.staffHazriTime[iso][t.id]; });
     if(state.staffTeacherId===t.id) state.staffTeacherId=DB.teachers.length?DB.teachers[0].id:null;
     if(state.ttTeacher>=DB.teachers.length) state.ttTeacher=Math.max(0,DB.teachers.length-1);
     closeModal();
@@ -4035,8 +5366,11 @@ function renderSettings(){
   $("setWhatsapp").value=DB.school.whatsapp;
   $("pinListCard").innerHTML=Object.keys(ROLES).map(function(key){
     var r=ROLES[key];
+    if(key==="teacher"){
+      return '<div class="detail-line"><span>Teacher ki chaabi</span><span>Har teacher ka apna PIN</span></div>';
+    }
     return '<div class="detail-line"><span>'+r.label+' ki chaabi</span><span>PIN: '+r.pin+'</span></div>';
-  }).join("")+'<p class="notice-body" style="margin-top:12px;">Asal school mein har chaabi ka PIN alag aur chhupa hua hoga — sirf usi banday ko milega jis ka kaam hai.</p>';
+  }).join("")+'<p class="notice-body" style="margin-top:12px;">Har teacher apne apne PIN se login karta hai aur sirf apni class dekhta hai. Har teacher ka PIN Ustad wale hisay mein us ke naam ke saamne likha hai — wahan se Badlo daba kar PIN badal bhi sakte ho. Asal school mein har chaabi ka PIN alag aur chhupa hua hoga — sirf usi banday ko milega jis ka kaam hai.</p>';
 }
 $("settingsForm").addEventListener("submit",function(e){
   e.preventDefault();
@@ -4289,6 +5623,15 @@ function scheduleSave(){
 }
 /* Server se aaya data screen par lagao (jo screen khuli hai wahi dobara banao) */
 function refreshAfterRemote(){
+  if(state.role==="teacher" && state.teacherId && DB.teachers.length && !currentTeacher()){
+    state.role=null; state.teacherId=null;
+    $("appScreen").classList.add("hidden");
+    $("pinScreen").classList.add("hidden");
+    $("loginScreen").classList.remove("hidden");
+    renderLogin();
+    toast("Aap ka teacher record hat gaya hai — Principal se rabta karo",true);
+    return;
+  }
   var ae = document.activeElement;
   var typing = ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA" || ae.tagName === "SELECT");
   renderLogin();
@@ -4315,6 +5658,7 @@ function applyServerData(data){
     if(data.db[k] === undefined) data.db[k] = fresh[k];
   });
   DB = data.db;
+  delete DB.staffHazriCut; /* purana tala wala data — ab istemal nahi hota */
   TT_DAY = Array.isArray(data.ttDay) && data.ttDay.length ? data.ttDay : seedTtDay();
   TT_SCHEDULE = Array.isArray(data.ttSchedule) && data.ttSchedule.length ? data.ttSchedule : seedTtSchedule();
   var needsRoll = DB.students.some(function(s){ return !s.roll; });
