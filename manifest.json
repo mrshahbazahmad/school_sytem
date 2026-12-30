@@ -1,0 +1,17 @@
+{
+  "name": "City School System",
+  "short_name": "City School",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#0a1950",
+  "theme_color": "#0a1950",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -4,7 +4,18 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<link rel="icon" href="data:," />
+<!-- Mobile par install karne ke liye: apna logo + neeche school ka naam
+     (Chrome wala icon nahi). manifest.json, icon-192.png, icon-512.png aur
+     sw.js isi file ke saath wale folder mein rakhe jate hain.
+     Asli school aaye to: manifest mein naam/logo badlo, aur app ke andar
+     naam Settings se (DB.school) badal jata hai, peeche ki pic
+     assets/school-bg.webp hai. -->
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#04182e" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="City School" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<link rel="icon" type="image/png" href="icon-192.png" />
 <title>City School System</title>
 <!-- Server (Firebase) ki files peeche se pehle hi utarna shuru kar do,
      taake app khulne mein in ka intezar na karna pare -->
@@ -6002,6 +6013,15 @@ startServer();
     });
   }, {passive:true});
 })();
+</script>
+<script>
+/* Install ke liye service worker (sw.js isi folder mein hota hai).
+   Agar file na mile ya preview ho to app bilkul waisi hi chalti rahe. */
+try {
+  if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  }
+} catch (e) {}
 </script>
 </body>
 </html>
